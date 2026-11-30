@@ -344,6 +344,8 @@ Los tres apartados comparten estructura. Los filtros se aplican a los registros 
 | **Transiciones de modalidad: anterior → nueva** | Mapa de calor: cada fila es la modalidad agrupada anterior y cada columna la nueva; la celda indica el número de cambios. Solo aparecen las modalidades involucradas. |
 | **Aumentos y reducciones de número de créditos en programas académicos** | Barras por ejecución: hacia arriba (negro), registros en que los créditos aumentaron; hacia abajo (amarillo), en que se redujeron. La leyenda muestra el total de cada sentido. |
 | **Aumentos y reducciones de número de periodos de duración en programas académicos** | Igual que la anterior, para el número de periodos (negro: se alargó; amarillo: se acortó). |
+| **Reducciones de costo de matrícula en programas académicos** | Histograma (a la izquierda) de los registros con reducción del costo de matrícula, por rango de variación porcentual frente al costo anterior (0 a 2 %, 2 a 5 %, 5 a 10 %, 10 a 20 %, 20 a 30 %, 30 a 50 %, 50 a 75 % y 75 a 100 %). Cada rango incluye su límite inferior y excluye el superior. El conteo se muestra sobre cada barra y el cursor agrega su participación en el total de reducciones. |
+| **Aumentos de costo de matrícula en programas académicos** | Igual (a la derecha), para los aumentos (0 a 2 %, 2 a 5 %, 5 a 6 %, 6 a 8 %, 8 a 10 %, 10 a 20 %, 20 a 50 % y más de 50 %). El último rango no tiene límite superior: cualquier aumento mayor que los anteriores se suma a él. |
 
 En Modificados cada registro es un programa en una ejecución y reúne todos sus cambios en `CAMBIO_DETECTADO` (por ejemplo, `NUMERO DE CREDITOS: 141 → 130 | MODALIDAD: A DISTANCIA → HIBRIDA (PRESENCIAL-VIRTUAL)`; en la tabla y en la descarga se muestra una línea por cambio). Un registro con varios tipos cuenta una vez en cada tipo en la gráfica por tipo de cambio, y las tres gráficas de cambios (transiciones de modalidad, créditos y periodos) usan todos los cambios de los registros filtrados, aunque el filtro de **Cambios** sea de otro tipo.
 
@@ -571,12 +573,12 @@ Después, el flujo de GitHub Actions publica en el repositorio los cambios en `N
 
 ### 14.1 Ejecución semanal
 
-El flujo **SNIES Monitor** (`.github/workflows/snies_daily.yml`) no se programa dentro de GitHub: lo activa un servicio externo de programación (cron-job.org) mediante una llamada a la API de GitHub (`workflow_dispatch`) con un *token* de acceso de GitHub que **no está restringido a este repositorio** (su alcance es más amplio: puede usarse en otros repositorios a los que tenga acceso su titular) y que debe permitir ejecutar flujos de Actions en este (permiso de lectura y escritura de Actions). La frecuencia y la hora se administran en ese servicio (configuración semanal: martes, 8:00 a. m., hora de Colombia). Cuando el flujo se activa sin parámetros, envía el correo y aplica la protección contra descargas incompletas.
+El flujo **SNIES Monitor** (`.github/workflows/snies_weekly.yml`) no se programa dentro de GitHub: lo activa un servicio externo de programación (cron-job.org) mediante una llamada a la API de GitHub (`workflow_dispatch`) con un *token* de acceso de GitHub que **no está restringido a este repositorio** (su alcance es más amplio: puede usarse en otros repositorios a los que tenga acceso su titular) y que debe permitir ejecutar flujos de Actions en este (permiso de lectura y escritura de Actions). La frecuencia y la hora se administran en ese servicio (configuración semanal: martes, 8:00 a. m., hora de Colombia). Cuando el flujo se activa sin parámetros, envía el correo y aplica la protección contra descargas incompletas.
 
 La llamada que realiza el servicio de programación es:
 
 ```
-POST https://api.github.com/repos/dirplaneacionun/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/actions/workflows/snies_daily.yml/dispatches
+POST https://api.github.com/repos/dirplaneacionun/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/actions/workflows/snies_weekly.yml/dispatches
 Cuerpo: {"ref": "main"}
 ```
 
@@ -590,7 +592,7 @@ El flujo no se programa dentro de GitHub: lo dispara un trabajo de [cron-job.org
 |---|---|
 | **Propósito** | Iniciar cada semana el flujo **SNIES Monitor** (`workflow_dispatch`) sin intervención manual: descarga del reporte del SNIES, detección de novedades, actualización del Dashboard y envío del correo. |
 | **Periodicidad** | Una vez por semana, los **martes a las 8:00** (hora de Colombia, zona `America/Bogota`). Expresión crontab: `0 8 * * 2`. |
-| **Funcionamiento** | A la hora indicada el servicio envía una solicitud `POST` a la API de GitHub (`.../actions/workflows/snies_daily.yml/dispatches`) con el cuerpo `{"ref": "main"}`. GitHub responde sin contenido (`204`) y pone el flujo en cola sobre la rama `main`; el servicio espera hasta 30 segundos la respuesta y la guarda en su historial, pero no espera a que el flujo termine (su resultado se consulta en `Actions`). |
+| **Funcionamiento** | A la hora indicada el servicio envía una solicitud `POST` a la API de GitHub (`.../actions/workflows/snies_weekly.yml/dispatches`) con el cuerpo `{"ref": "main"}`. GitHub responde sin contenido (`204`) y pone el flujo en cola sobre la rama `main`; el servicio espera hasta 30 segundos la respuesta y la guarda en su historial, pero no espera a que el flujo termine (su resultado se consulta en `Actions`). |
 | **Autenticación** | Encabezado `Authorization` con un *token* de acceso de GitHub que no está restringido a este repositorio; se guarda solo en el servicio de programación y nunca en el repositorio. |
 | **Notificaciones** | El servicio avisa por todos los canales cuando la solicitud falla (desde el primer fallo), cuando vuelve a tener éxito tras fallar y cuando el trabajo se deshabilita por demasiados fallos. |
 
@@ -606,7 +608,7 @@ El flujo no se programa dentro de GitHub: lo dispara un trabajo de [cron-job.org
 -H "X-GitHub-Api-Version: 2022-11-28" \
 -d "{\"ref\": \"main\"}" \
 -m 30 \
-https://api.github.com/repos/dirplaneacionun/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/actions/workflows/snies_daily.yml/dispatches \
+https://api.github.com/repos/dirplaneacionun/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/actions/workflows/snies_weekly.yml/dispatches \
 > /dev/null
 ```
 

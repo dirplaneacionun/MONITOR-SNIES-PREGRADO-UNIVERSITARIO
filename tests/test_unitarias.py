@@ -1313,12 +1313,12 @@ class TestFlujosDeTrabajo(unittest.TestCase):
             self.assertEqual(texto.count(f'"{ruta}"'), 2, f"{ruta} debe disparar la prueba en pull_request y en push")
 
     def test_el_flujo_semanal_no_depende_de_la_prueba_del_dashboard(self):
-        semanal = (self.RAIZ / "snies_daily.yml").read_text(encoding="utf-8")
+        semanal = (self.RAIZ / "snies_weekly.yml").read_text(encoding="utf-8")
         self.assertNotIn("e2e_dashboard", semanal)           # la actualización semanal solo ejecuta las pruebas unitarias
 
 
     def test_flujo_semanal_programado_por_cron_job(self):
-        semanal = (self.RAIZ / "snies_daily.yml").read_text(encoding="utf-8")   # cron-job.org lo invoca por este nombre
+        semanal = (self.RAIZ / "snies_weekly.yml").read_text(encoding="utf-8")   # cron-job.org lo invoca por este nombre
         reclasificar = (self.RAIZ / "reclasificar.yml").read_text(encoding="utf-8")
         self.assertIn("python Scripts/run_snies.py", semanal)
         self.assertNotIn("schedule:", semanal)                # lo activa el servicio externo, no GitHub
@@ -1343,7 +1343,8 @@ class TestGeneradorDePaginas(unittest.TestCase):
         "nuevos": ["g-evolucion", "g-sector", "g-sector-evol", "g-deptos", "g-instituciones", "g-modalidad", "g-periodos",
                    "g-cine", "g-division"],
         "modificados": ["g-evolucion", "g-tipos", "g-sector", "g-sector-evol", "g-deptos", "g-instituciones", "g-modalidad",
-                        "g-periodos", "g-cine", "g-division", "g-transiciones", "g-creditos", "g-periodos-dir"],
+                        "g-periodos", "g-cine", "g-division", "g-transiciones", "g-creditos", "g-periodos-dir",
+                        "g-costo-reducciones", "g-costo-aumentos"],
         "inactivos": ["g-evolucion", "g-sector", "g-sector-evol", "g-deptos", "g-instituciones", "g-modalidad", "g-periodos",
                       "g-cine", "g-division"],
     }
