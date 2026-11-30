@@ -222,6 +222,13 @@ def main() -> None:
                         "Programas que aumentaron (barras negras, hacia arriba) o redujeron (barras amarillas, hacia abajo) su número de créditos en cada ejecución."),
                 tarjeta("AUMENTOS Y REDUCCIONES DE NÚMERO DE PERIODOS DE DURACIÓN EN PROGRAMAS ACADÉMICOS", "g-periodos-dir",
                         "Programas que alargaron (barras negras, hacia arriba) o acortaron (barras amarillas, hacia abajo) su duración en cada ejecución.")))
+            c.append(par(
+                tarjeta("REDUCCIONES DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS", "g-costo-reducciones",
+                        "Registros con reducción del costo de matrícula en el periodo filtrado, según el porcentaje de reducción frente al costo anterior. "
+                        "Cada rango incluye su límite inferior y excluye el superior; el cursor muestra, además, su participación en el total de reducciones."),
+                tarjeta("AUMENTOS DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS", "g-costo-aumentos",
+                        "Registros con aumento del costo de matrícula en el periodo filtrado, según el porcentaje de aumento frente al costo anterior. "
+                        "Cada rango incluye su límite inferior y excluye el superior; el cursor muestra, además, su participación en el total de aumentos.")))
         nota = (f"Todos los registros de programas {n} que cumplen los filtros, con todas las columnas, ordenados desde la fecha más reciente. "
                 "Haga clic en un encabezado para ordenar según el tipo de dato; el botón de descarga exporta a Excel los registros filtrados.")
         c.append('    <section class="tarjeta" aria-labelledby="t-tabla">\n'

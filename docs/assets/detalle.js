@@ -77,6 +77,39 @@
     });
   }
 
+  // Rangos de variación porcentual del costo de matrícula: cada uno incluye su límite inferior y excluye el superior
+  // (el último de las reducciones incluye el 100 %, un costo que pasa a cero).
+  const RANGOS_AUMENTO = [[0, 2], [2, 5], [5, 6], [6, 8], [8, 10], [10, 20], [20, 50], [50, Infinity]];
+  const RANGOS_REDUCCION = [[0, 2], [2, 5], [5, 10], [10, 20], [20, 30], [30, 50], [50, 75], [75, 100]];
+  const etiquetaRango = ([desde, hasta]) => (hasta === Infinity ? `Más de ${desde} %` : `${desde} a ${hasta} %`);
+  const porcentaje = (v) => `${v.toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+
+  /**
+   * Registros con aumento (`sube`) o reducción del costo de matrícula, contados por rango de variación porcentual respecto
+   * del costo anterior. Un cambio sin costo anterior mayor que cero no tiene variación porcentual y no se cuenta.
+   */
+  function histogramaCosto(div, filas, sube) {
+    const rangos = sube ? RANGOS_AUMENTO : RANGOS_REDUCCION;
+    const conteo = new Array(rangos.length).fill(0);
+    filas.forEach((r) => {
+      const n = numeros(r._CB && r._CB["COSTO DE MATRICULA"]);
+      if (!n) return;
+      const [antes, ahora] = n;
+      if (!(antes > 0) || ahora < 0 || ahora === antes || (ahora > antes) !== sube) return;
+      // 100·|Δ| frente a límite·anterior equivale a comparar |Δ|/anterior con el límite en %, sin dividir: el rango no depende de redondeos
+      const delta = 100 * Math.abs(ahora - antes);
+      const i = rangos.findIndex(([desde, hasta], k) => delta >= desde * antes
+        && (delta < hasta * antes || (!sube && k === rangos.length - 1 && delta <= hasta * antes)));
+      if (i >= 0) conteo[i]++;
+    });
+    const total = conteo.reduce((a, b) => a + b, 0);
+    if (!total) return A.vacio(div);
+    A.barrasV(div, rangos.map(etiquetaRango), conteo, A.ESTADO.modificados, {
+      tituloX: sube ? "AUMENTO PORCENTUAL DEL COSTO DE MATRÍCULA" : "REDUCCIÓN PORCENTUAL DEL COSTO DE MATRÍCULA",
+      porcentajes: conteo.map((c) => porcentaje((c / total) * 100)),
+    });
+  }
+
   function transiciones(div, filas) {
     const sel = filas.filter((r) => r._CB && r._CB.MODALIDAD);
     if (!sel.length) return A.vacio(div);
@@ -144,6 +177,8 @@
     if (tipo === "modificados") {
       direccion($("g-creditos"), filas, "NUMERO DE CREDITOS");
       direccion($("g-periodos-dir"), filas, "NUMERO DE PERIODOS");
+      histogramaCosto($("g-costo-aumentos"), filas, true);
+      histogramaCosto($("g-costo-reducciones"), filas, false);
       transiciones($("g-transiciones"), filas);
     }
     tablaUI.actualizar(filas);

@@ -27,6 +27,8 @@ import sys
 import threading
 import time
 import unicodedata
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from pathlib import Path
 
 import warnings
@@ -124,6 +126,30 @@ def texto_busqueda(df):
         return codigo_texto(v) if codigo else str(v)
     columnas = [[celda(v, c.startswith("CODIGO")) for v in df[c]] for c in CAMPOS_BUSQUEDA]
     return [norm_busqueda(" ".join(fila)) for fila in zip(*columnas)]
+
+
+# Rangos de variación porcentual del costo de matrícula (límite inferior incluido y superior excluido; el último de las
+# reducciones incluye el 100 %). None = sin límite superior.
+RANGOS_COSTO_AUMENTO = [(0, 2), (2, 5), (5, 6), (6, 8), (8, 10), (10, 20), (20, 50), (50, None)]
+RANGOS_COSTO_REDUCCION = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 30), (30, 50), (50, 75), (75, 100)]
+
+
+def rango_costo(anterior, nuevo):
+    """
+    ("aumentos" o "reducciones", índice del rango) de una variación del costo de matrícula, con fracciones exactas, o None si no
+    tiene variación porcentual (costo anterior no positivo, nuevo negativo o sin cambio). Independiente del código del Dashboard.
+    """
+    a, b = Fraction(anterior), Fraction(nuevo)
+    if a <= 0 or b < 0 or a == b:
+        return None
+    sube = b > a
+    pct = abs(b - a) / a * 100
+    rangos = RANGOS_COSTO_AUMENTO if sube else RANGOS_COSTO_REDUCCION
+    for i, (desde, hasta) in enumerate(rangos):
+        ultimo_reduccion = not sube and i == len(rangos) - 1
+        if pct >= desde and (hasta is None or pct < hasta or (ultimo_reduccion and pct <= hasta)):
+            return ("aumentos" if sube else "reducciones", i)
+    return None
 
 
 def par_numerico(par):
@@ -373,6 +399,8 @@ class Pagina:
             const tip = g('g-tipos'); if (tip) out.tipos = Object.fromEntries(tip.map(tr => [tr.name.split(' \u00b7 ')[0], ultimo(tr)]));
             const cre = g('g-creditos'); if (cre) out.creditos = [cre[0].y.reduce((a, b) => a + b, 0), cre[1].customdata.reduce((a, b) => a + b, 0)];
             const pdi = g('g-periodos-dir'); if (pdi) out.periodos = [pdi[0].y.reduce((a, b) => a + b, 0), pdi[1].customdata.reduce((a, b) => a + b, 0)];
+            const caum = g('g-costo-aumentos'); if (caum) out.costo_aumentos = Array.from(caum[0].y);
+            const cred = g('g-costo-reducciones'); if (cred) out.costo_reducciones = Array.from(cred[0].y);
             const tra = g('g-transiciones'); if (tra) out.transiciones = tra[0].z.reduce((a, f) => a + f.reduce((x, y) => x + y, 0), 0);
             out.vacias = [...document.querySelectorAll('.grafica')].filter(e => !e.data).map(e => e.id);
             return out;""")
@@ -440,7 +468,8 @@ def esperado_cambios(df):
     Lo que deben mostrar las gráficas de cambios de Modificados para los registros `df`, sin importar el filtro de tipo de cambio:
     registros por tipo, aumentos y reducciones de créditos y de periodos, y transiciones de modalidad.
     """
-    out = {"tipos": {}, "creditos": [0, 0], "periodos": [0, 0], "transiciones": 0}
+    out = {"tipos": {}, "creditos": [0, 0], "periodos": [0, 0], "transiciones": 0,
+           "costo_aumentos": [0] * len(RANGOS_COSTO_AUMENTO), "costo_reducciones": [0] * len(RANGOS_COSTO_REDUCCION)}
     grupos = set(C["catalogos"]["grupos_modalidad"])
     for cb in df["_CB"]:
         for tipo in cb:
@@ -449,6 +478,10 @@ def esperado_cambios(df):
             n = par_numerico(cb.get(tipo))
             if n and n[1] != n[0]:
                 out[clave][0 if n[1] > n[0] else 1] += 1
+        n = par_numerico(cb.get("COSTO DE MATRICULA"))
+        destino = rango_costo(*n) if n else None
+        if destino:
+            out["costo_aumentos" if destino[0] == "aumentos" else "costo_reducciones"][destino[1]] += 1
         if "MODALIDAD" in cb and all(catalogos.modalidad_grupo(x) in grupos for x in cb["MODALIDAD"][:2]):
             out["transiciones"] += 1
     return out
@@ -491,6 +524,10 @@ def comparar_detalle(p, tipo, nombre, filtro, busqueda=None, fechas=None):
         ok &= verificar(f"{tipo} · {nombre} · registros por tipo de cambio (un registro cuenta en cada uno de sus tipos)", (x.get("tipos") or {}) == c["tipos"], f"{x.get('tipos')} vs {c['tipos']}")
         ok &= verificar(f"{tipo} · {nombre} · aumentos y reducciones de créditos", (x.get("creditos") or [0, 0]) == c["creditos"], f"{x.get('creditos')} vs {c['creditos']}")
         ok &= verificar(f"{tipo} · {nombre} · aumentos y reducciones de periodos", (x.get("periodos") or [0, 0]) == c["periodos"], f"{x.get('periodos')} vs {c['periodos']}")
+        ok &= verificar(f"{tipo} · {nombre} · histograma de aumentos de costo de matrícula (registros por rango)",
+                        (x.get("costo_aumentos") or [0] * len(c["costo_aumentos"])) == c["costo_aumentos"], f"{x.get('costo_aumentos')} vs {c['costo_aumentos']}")
+        ok &= verificar(f"{tipo} · {nombre} · histograma de reducciones de costo de matrícula (registros por rango)",
+                        (x.get("costo_reducciones") or [0] * len(c["costo_reducciones"])) == c["costo_reducciones"], f"{x.get('costo_reducciones')} vs {c['costo_reducciones']}")
         ok &= verificar(f"{tipo} · {nombre} · transiciones de modalidad", (x.get("transiciones") or 0) == c["transiciones"], f"{x.get('transiciones')} vs {c['transiciones']}")
     return ok
 
@@ -1798,7 +1835,8 @@ def titulos_esperados(pagina):
           f"EVOLUCIÓN DE PROGRAMAS ACADÉMICOS {N} POR CAMPO DE CINE ESPECÍFICO", f"EVOLUCIÓN DE PROGRAMAS ACADÉMICOS {N} POR DIVISIÓN DE UNINORTE"]
     if pagina == "modificados":
         t += ["TRANSICIONES DE MODALIDAD: ANTERIOR → NUEVA", "AUMENTOS Y REDUCCIONES DE NÚMERO DE CRÉDITOS EN PROGRAMAS ACADÉMICOS",
-              "AUMENTOS Y REDUCCIONES DE NÚMERO DE PERIODOS DE DURACIÓN EN PROGRAMAS ACADÉMICOS"]
+              "AUMENTOS Y REDUCCIONES DE NÚMERO DE PERIODOS DE DURACIÓN EN PROGRAMAS ACADÉMICOS",
+              "REDUCCIONES DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS", "AUMENTOS DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS"]
     t.append(f"REGISTROS DE PROGRAMAS ACADÉMICOS {N}")
     return t
 
@@ -2117,6 +2155,62 @@ def probar_interfaz_filtros(d, base):
         verificar(f"filtros · {pagina} · errores de consola", not q.errores(), str(q.errores()[:3]))
 
 
+def probar_histogramas_costo(d, base):
+    """
+    Histogramas de aumentos y reducciones del costo de matrícula (Modificados): ubicación bajo las gráficas de créditos y de
+    periodos, títulos, color amarillo con contorno ocre, conteo sobre cada barra, rangos, tooltip con registros y porcentaje del
+    total (también con el cursor real) y coherencia de los porcentajes. Los conteos por rango se verifican en comparar_detalle.
+    """
+    d.get("about:blank")
+    q = Pagina(d, base, "modificados.html")
+    info = q.js("""const tr = (id) => { const e = document.getElementById(id); return e && e.data ? e.data[0] : null; };
+        const orden = [...document.querySelectorAll('section.tarjeta')].map(s => s.querySelector('.tarjeta-tit').id);
+        const texto = (id) => document.getElementById(id).textContent.trim();
+        const sub = (id) => document.getElementById(id).parentElement.querySelector('.tarjeta-sub').textContent;
+        const hover = (id, i) => { const e = document.getElementById(id); Plotly.Fx.hover(e, [{ curveNumber: 0, pointNumber: i }]);
+            const h = e.querySelector('.hovertext'); return h ? h.textContent : null; };
+        const grafica = (id) => { const t = tr(id); const e = document.getElementById(id);
+            return t && { type: t.type, x: t.x, y: Array.from(t.y), text: Array.from(t.text), textposition: t.textposition, color: t.marker.color, linea: t.marker.line,
+                          porcentajes: Array.from(t.customdata), plantilla: t.hovertemplate, ejeY: e.layout.yaxis.title.text, ejeX: e.layout.xaxis.title.text,
+                          hover: hover(id, 2) }; };
+        return { orden, titulos: [texto('t-g-costo-aumentos'), texto('t-g-costo-reducciones')], subs: [sub('t-g-costo-aumentos'), sub('t-g-costo-reducciones')],
+                 a: grafica('g-costo-aumentos'), r: grafica('g-costo-reducciones'),
+                 fila: [document.getElementById('g-costo-aumentos').closest('.fila').querySelectorAll('section.tarjeta').length,
+                        document.getElementById('g-costo-aumentos').closest('.fila') === document.getElementById('g-costo-reducciones').closest('.fila')
+                        && document.getElementById('g-costo-reducciones').getBoundingClientRect().left < document.getElementById('g-costo-aumentos').getBoundingClientRect().left] };""")
+    orden = info["orden"]
+    i = orden.index("t-g-periodos-dir")
+    verificar("histogramas de costo · modificados · quedan debajo de las gráficas de créditos y de periodos, en una fila de dos (reducciones a la izquierda, aumentos a la derecha)",
+              orden[i + 1:i + 3] == ["t-g-costo-reducciones", "t-g-costo-aumentos"] and orden.index("t-g-creditos") < i and info["fila"] == [2, True], str(orden))
+    verificar("histogramas de costo · modificados · títulos",
+              info["titulos"] == ["AUMENTOS DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS", "REDUCCIONES DE COSTO DE MATRÍCULA EN PROGRAMAS ACADÉMICOS"], str(info["titulos"]))
+    miles = lambda n: f"{n:,}".replace(",", ".")  # noqa: E731
+    for clave, nombre, rangos in (("a", "aumentos", RANGOS_COSTO_AUMENTO), ("r", "reducciones", RANGOS_COSTO_REDUCCION)):
+        g = info[clave]
+        verificar(f"histogramas de costo · {nombre} · existe y es de barras verticales con una barra por rango", bool(g) and g["type"] == "bar" and len(g["y"]) == len(rangos), str(g and g["y"]))
+        if not g:
+            continue
+        etiquetas = [f"Más de {a} %" if b is None else f"{a} a {b} %" for a, b in rangos]
+        verificar(f"histogramas de costo · {nombre} · rangos del eje horizontal", g["x"] == etiquetas, f"{g['x']} vs {etiquetas}")
+        verificar(f"histogramas de costo · {nombre} · ejes: variación porcentual y registros",
+                  g["ejeY"] == "REGISTROS" and g["ejeX"].endswith("PORCENTUAL DEL COSTO DE MATRÍCULA"), f"{g['ejeX']} · {g['ejeY']}")
+        verificar(f"histogramas de costo · {nombre} · barras amarillas con contorno ocre", g["color"] == AMARILLO and g["linea"] == {"color": OCRE, "width": 1}, f"{g['color']} {g['linea']}")
+        verificar(f"histogramas de costo · {nombre} · el conteo se muestra sobre cada barra",
+                  g["textposition"] == "outside" and g["text"] == [miles(v) for v in g["y"]], f"{g['textposition']} {g['text']} vs {g['y']}")
+        total = sum(g["y"])
+        esperado = [str(Decimal(v / total * 100).quantize(Decimal("0.1"), ROUND_HALF_UP)).replace(".", ",") + " %" for v in g["y"]]
+        verificar(f"histogramas de costo · {nombre} · porcentaje de cada rango sobre el total ({miles(total)} registros)", g["porcentajes"] == esperado, f"{g['porcentajes']} vs {esperado}")
+        verificar(f"histogramas de costo · {nombre} · las barras suman el total y los porcentajes suman 100 %",
+                  total > 0 and abs(sum(float(p.split(" ")[0].replace(",", ".")) for p in g["porcentajes"]) - 100) <= 0.05 * len(g["y"]), f"{total} · {g['porcentajes']}")
+        verificar(f"histogramas de costo · {nombre} · el tooltip informa registros y porcentaje del total", "registros" in g["plantilla"] and "%{customdata} del total" in g["plantilla"], g["plantilla"])
+        texto_hover = re.sub(r"\s+", " ", g["hover"] or "")
+        verificar(f"histogramas de costo · {nombre} · el tooltip con el cursor muestra el rango, los registros y el porcentaje",
+                  etiquetas[2] in texto_hover and f"{miles(g['y'][2])} registros" in texto_hover and f"{g['porcentajes'][2]} del total" in texto_hover, texto_hover)
+    verificar("histogramas de costo · las descripciones explican los límites de los rangos y la participación en el total",
+              all("límite inferior" in s and "participación" in s and "costo de matrícula" in s for s in info["subs"]), str(info["subs"]))
+    verificar("histogramas de costo · errores de consola", not q.errores(), str(q.errores()[:3]))
+
+
 def probar_descripciones_graficas(d, base):
     """Las descripciones de las gráficas de departamentos y universidades son fijas: no mencionan 'Top 10' ni cambian al filtrar."""
     ids = {"index": ["g-deptos", "g-univ"], "nuevos": ["g-deptos", "g-instituciones"], "modificados": ["g-deptos", "g-instituciones"], "inactivos": ["g-deptos", "g-instituciones"]}
@@ -2220,6 +2314,7 @@ def main():
         probar_titulos_pestana(d, base)
         probar_rango_temporal(d, base)
         probar_unidades_y_etiquetas(d, base)
+        probar_histogramas_costo(d, base)
         probar_movil(d, base)
         probar_filtros_plegables(d, base)
         probar_politica_de_contenido(d, base)

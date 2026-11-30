@@ -986,7 +986,9 @@
     const traza = {
       type: "bar", x: x.map(String), y, marker: marcador(color), text: y.map(fmt), textposition: "outside", cliponaxis: false,
       textfont: { color: TINTA, size: 10 },
-      hovertemplate: `${opciones.prefijo || ""}%{x}${opciones.sufijo || ""}: <b>%{y:,}</b> registros<extra></extra>`,
+      // Con `opciones.porcentajes` (texto de cada barra, p. ej. "45,7 %") el tooltip agrega su participación en el total
+      customdata: opciones.porcentajes,
+      hovertemplate: `${opciones.prefijo || ""}%{x}${opciones.sufijo || ""}: <b>%{y:,}</b> registros${opciones.porcentajes ? " · %{customdata} del total" : ""}<extra></extra>`,
     };
     const layout = baseLayout({
       margin: { l: 56, r: 16, t: 20, b: 48 }, bargap: 0.3,
