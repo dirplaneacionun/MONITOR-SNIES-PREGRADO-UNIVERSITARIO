@@ -1655,6 +1655,13 @@ class TestCatalogosDelDashboard(unittest.TestCase):
 
 class TestReclasificacion(unittest.TestCase):
     """Reclasificación de divisiones del histórico y de las novedades."""
+    def setUp(self):
+        # En GitHub Actions las pruebas no deben escribir en el resumen real de la ejecución (GITHUB_STEP_SUMMARY)
+        entorno = mock.patch.dict(os.environ)
+        entorno.start()
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        self.addCleanup(entorno.stop)
+
     def test_aplicar_clasificacion(self):
         df = pd.DataFrame([programa(1, NUCLEO_BASICO_DEL_CONOCIMIENTO="N", CINE_F_2013_AC_CAMPO_DETALLADO="C", DIVISION_UNINORTE="VIEJA",
                                     PUNTAJE_TOTAL=0.1, REQUIERE_REVISION="FALSO", **{F: pd.Timestamp("2026-11-03")})])
