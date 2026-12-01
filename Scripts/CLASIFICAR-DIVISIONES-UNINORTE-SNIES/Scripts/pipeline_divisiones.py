@@ -45,6 +45,7 @@ import pyarrow.parquet as pq
 
 
 def parse_args():
+    """Opciones de la línea de comandos (--verbose, --archivos y --simular); ver las ayudas de cada opción."""
     parser = argparse.ArgumentParser(description="Clasificacion de programas academicos en divisiones UniNorte.")
     parser.add_argument(
         "-v", "--verbose", action="store_true",
@@ -777,6 +778,7 @@ def _veredicto_final(resumen_archivos, retro_ok, entre_archivos, equivalentes, s
 
 
 def main():
+    """Punto de entrada: toma los archivos de --archivos o del menú, ejecuta el pipeline y retorna el código de salida (0 = correcto, 1 = hubo errores)."""
     args = parse_args()
 
     if args.archivos is not None:
