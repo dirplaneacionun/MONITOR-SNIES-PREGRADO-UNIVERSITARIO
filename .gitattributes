@@ -1,0 +1,12 @@
+# Finales de línea: el repositorio y las copias de trabajo usan LF en todos los equipos (Windows incluido). Así los
+# resúmenes de contenido que usa el Dashboard para versionar sus archivos (?v=) son los mismos al generar las páginas
+# en el equipo local y en GitHub Actions, y las diferencias de Git no incluyen cambios de finales de línea.
+* text=auto eol=lf
+
+# Archivos binarios: Git no los convierte ni los compara como texto.
+*.parquet binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.ico binary
+*.woff2 binary

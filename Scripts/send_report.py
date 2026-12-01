@@ -274,13 +274,15 @@ def _tabla(df: pd.DataFrame, columnas, numericas=(), negrita_ultima=False) -> st
     (ver _anchos): el texto largo se ajusta en varias líneas dentro de su columna. Con `negrita_ultima`, la última fila
     (total) se muestra en negrita.
     """
+    # Son tablas de datos: no llevan role="presentation" (a diferencia de las de maquetación) y sus encabezados declaran
+    # scope="col", de modo que los lectores de pantalla conservan la estructura de encabezados y celdas.
     # Tablas de novedades (5 o más columnas): letra y márgenes algo menores para que quepan en el ancho del correo
     compacta = len(columnas) >= 5
     letra_th, margen = ("10px", "6px") if compacta else ("11px", "10px")
     th = (f"background:{NEGRO};color:#FFFFFF;font-family:{FUENTE};font-size:{letra_th};font-weight:700;"
           f"letter-spacing:.04em;padding:9px {margen};border:1px solid {LINEA_SOBRE_NEGRO};text-align:center;")
     # Ancho de cada columna en porcentaje de la tabla (equivale a sus píxeles de _anchos cuando la tabla mide ANCHO_TABLA)
-    cab = "".join(f'<th width="{a * 100 / ANCHO_TABLA:.1f}%" style="{th}width:{a * 100 / ANCHO_TABLA:.1f}%;box-sizing:border-box;">'
+    cab = "".join(f'<th scope="col" width="{a * 100 / ANCHO_TABLA:.1f}%" style="{th}width:{a * 100 / ANCHO_TABLA:.1f}%;box-sizing:border-box;">'
                   f"{escape(t)}</th>" for (_, t), a in zip(columnas, _anchos(columnas)))
     # Los estilos van en línea, no en el bloque <style>: Outlook no aplica sus reglas a las celdas, que se mostraban
     # con la letra por defecto, sin márgenes ni líneas. Tipo de letra, tamaño y color van en la fila (las celdas los
@@ -300,7 +302,7 @@ def _tabla(df: pd.DataFrame, columnas, numericas=(), negrita_ultima=False) -> st
     # En pantallas angostas la tabla conserva un ancho mínimo y se desplaza dentro de su tarjeta (barra deslizadora), en
     # lugar de comprimir las columnas; en pantallas anchas ocupa todo el ancho de la tarjeta
     minimo = min(ANCHO_TABLA, (ANCHO_MINIMO_COLUMNA if compacta else 80) * len(columnas))
-    return (f'<div style="overflow-x:auto;"><table class="tabla" role="presentation" width="100%" cellpadding="0" '
+    return (f'<div style="overflow-x:auto;"><table class="tabla" width="100%" cellpadding="0" '
             f'cellspacing="0" style="width:100%;min-width:{minimo}px;table-layout:fixed;border-collapse:collapse;'
             f'border:1px solid {BORDE};margin:4px 0;">'
             f"<thead><tr>{cab}</tr></thead><tbody>{''.join(filas)}</tbody></table></div>")

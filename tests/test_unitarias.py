@@ -529,8 +529,8 @@ class TestCorreo(unittest.TestCase):
             self.assertEqual(sum(anchos), send_report.ANCHO_TABLA)
             self.assertTrue(all(a >= 80 for a in anchos), anchos)
         res = lambda ids: {"nuevos": self._df(ids).assign(TIPO_NOVEDAD="NUEVO"), "total_activos": 100}   # noqa: E731
-        uno = re.findall(r'<th width="([\d.]+)%"', send_report._cuerpo(res([1713]), dt.date(2026, 11, 17)))
-        varios = re.findall(r'<th width="([\d.]+)%"', send_report._cuerpo(res([1713, 9999, 1711]), dt.date(2026, 11, 24)))
+        uno = re.findall(r'<th scope="col" width="([\d.]+)%"', send_report._cuerpo(res([1713]), dt.date(2026, 11, 17)))
+        varios = re.findall(r'<th scope="col" width="([\d.]+)%"', send_report._cuerpo(res([1713, 9999, 1711]), dt.date(2026, 11, 24)))
         self.assertEqual(uno, varios)
         self.assertGreaterEqual(len(uno), 6)
 
@@ -550,6 +550,27 @@ class TestCorreo(unittest.TestCase):
                 self.assertIn("border:1px solid", celda)
             self.assertNotIn('align="right"', tabla)
             self.assertNotIn("text-align:left", tabla)
+
+    def test_tablas_de_datos_accesibles_y_de_maquetacion_sin_semantica(self):
+        # Las tablas de datos conservan su estructura para los lectores de pantalla (sin role="presentation" y con encabezados
+        # de columna); las de maquetación, que solo ordenan el contenido, sí lo llevan
+        res = {"modificados": self._modificados([1713, 1711, 9999]), "total_activos": 5500, "total_anterior": 5490,
+               "fecha_anterior": dt.date(2026, 7, 21)}
+        html = send_report._cuerpo(res, dt.date(2026, 7, 28))
+        datos = re.findall(r'<table class="tabla"[^>]*>', html)
+        self.assertEqual(len(datos), 2)
+        for tabla in datos:
+            self.assertNotIn("presentation", tabla)
+        for encabezado in re.findall(r"<th [^>]*>", html):
+            self.assertIn('scope="col"', encabezado)
+        resto = re.sub(r'<table class="tabla".*?</table>', "", html, flags=re.S)
+        self.assertGreaterEqual(resto.count('<table role="presentation"'), 5)   # maquetación: página, encabezado, indicadores, tarjetas
+
+    def test_finales_de_linea_lf_en_el_repositorio(self):
+        atributos = (Path(__file__).resolve().parent.parent / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("* text=auto eol=lf", atributos)
+        for binario in ("*.parquet", "*.xlsx", "*.png", "*.woff2"):
+            self.assertIn(f"{binario} binary", atributos)
 
     def test_ningun_texto_del_correo_baja_de_10_px(self):
         # Encabezados y cuerpo de las tablas, incluida la de Modificados (la de más columnas), con al menos 10 px
