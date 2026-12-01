@@ -3222,7 +3222,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestra en salud y produccion animal": "OTRO",
     # --- Desarrollo humano y organizacional → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
     "especializaci¿n en desarrollo humano y organizacional": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
-    # ══ Asignaciones revisadas ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Turismo y hotelería → ESCUELA DE NEGOCIOS ---
     "tecnologia en direccion de empresas turisticas y hoteleras": "ESCUELA DE NEGOCIOS",
     "tecnologia en gestion de organizaciones turisticas": "ESCUELA DE NEGOCIOS",
@@ -3773,7 +3773,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Programas confirmados → INGENIERIAS ---
     "especializacion en proyectos de investigacion cientifica y tecnologica": "INGENIERIAS",  # SNIES 9416
     "especializacion en gerencia ambiental en entornos globales": "INGENIERIAS",  # SNIES 55164
-    # ══ Revision de la auditoria, asignaciones ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS BASICAS ---
     "cambio ambiental global": "CIENCIAS BASICAS",
     "doctorado en bioeconomia": "CIENCIAS BASICAS",
@@ -4072,7 +4072,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnologia en gestion de sistemas ganaderos sostenibles": "OTRO",
     "tecnologia en produccion agroambiental": "OTRO",
     "tecnologia en produccion piscicola": "OTRO",
-    # ══ Decisiones pendientes resueltas ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS BASICAS ---
     "biotecnologia": "CIENCIAS BASICAS",
     "doctorado en biotecnologia": "CIENCIAS BASICAS",
@@ -4109,7 +4109,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Programas confirmados → OTRO ---
     "especializacion en produccion y comercio de cafe": "OTRO",
     "tecnologia en sistemas agroforestales": "OTRO",
-    # ══ Nombres casi identicos resueltos ══
+    # ══ Nombres casi idénticos: una sola división ══
     # --- Programas confirmados → ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO ---
     "tecnologia en produccion de la moda": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
     "tecnologia en produccion de moda": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
@@ -4125,7 +4125,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Programas confirmados → CIENCIAS DE LA SALUD ---
     "maestria en educacion en salud": "CIENCIAS DE LA SALUD",
     "maestr¿a en educaci¿n en salud": "CIENCIAS DE LA SALUD",
-    # ══ Programas revisados ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS BASICAS ---
     "especializacion en ciencia de datos e inteligencia artificial": "CIENCIAS BASICAS",
     "especializacion en ciencias cosmeticas": "CIENCIAS BASICAS",
@@ -4337,7 +4337,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnologia en poscosecha y comercializacion de flores frutas y hortalizas": "OTRO",
     "tecnologia en produccion de agrocultivos": "OTRO",
     "tecnologia en supervision de procesos productivos acuicolas": "OTRO",
-    # ══ Observaciones de Asignaciones9 resueltas ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS DE LA SALUD ---
     "maestria en ciencias basicas biomedicas": "CIENCIAS DE LA SALUD",
     # --- Programas confirmados → DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES ---
@@ -4348,7 +4348,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Programas confirmados → INGENIERIAS ---
     "especializacion en gestion de proyectos estrategicos": "INGENIERIAS",
     "maestria en regeneracion y desarrollo sostenible": "INGENIERIAS",
-    # ══ Revision final resuelta ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS BASICAS ---
     "especializacion en bioquimica": "CIENCIAS BASICAS",
     "especializacion en buiquimica": "CIENCIAS BASICAS",
@@ -4428,7 +4428,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnica profesional en produccion cafetera": "OTRO",
     "tecnico profesional en produccion cafetera": "OTRO",
     "tecnologia en gestion agropecuaria": "OTRO",
-    # ══ Ultimos programas revisados ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS DE LA SALUD ---
     "tecnologia en gestion social y salud comunitaria": "CIENCIAS DE LA SALUD",
     # --- Programas confirmados → ESCUELA DE NEGOCIOS ---
@@ -4493,7 +4493,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnica profesional en gestion agropecuaria": "OTRO",
     "tecnologia en produccion acuicola": "OTRO",
     # ══ Variante del mismo programa alineada con su override ══
-    # ══ Programas por revisar resueltos ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Programas confirmados → CIENCIAS DE LA SALUD ---
     "especializacion en discapacidad educacion fisica recreacion y deporte adaptados": "CIENCIAS DE LA SALUD",
     # --- Programas confirmados → ESCUELA DE NEGOCIOS ---
@@ -4787,8 +4787,8 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Bioinformática → CIENCIAS BASICAS ---
     "maestria en bioinformatica": "CIENCIAS BASICAS",
     "maestria en bioinformatica y biologia computacional": "CIENCIAS BASICAS",
-    # ══ Pendientes resueltos: gestión pública → DERECHO, agro → OTRO (forestal y suelos siguen en INGENIERIAS), lengua y literatura → IDIOMAS ══
-    # --- Incoherencias resueltas → INSTITUTO DE EDUCACION ---
+    # ══ Gestión pública → DERECHO, agro → OTRO (forestal y suelos siguen en INGENIERIAS), lengua y literatura → IDIOMAS ══
+    # --- Asignaciones validadas → INSTITUTO DE EDUCACION ---
     "maestria en economia y politica de la educacion": "INSTITUTO DE EDUCACION",
     "especializacion en economia de la educacion": "INSTITUTO DE EDUCACION",
     # --- Gestión pública, gobierno y territorial → DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES ---
@@ -4896,7 +4896,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en gestion del desarrollo territorial": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
     "especializacion en gestion para el desarrollo territorial": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
     "especializacion en gerencia publica": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
-    # --- Incoherencias resueltas → DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES ---
+    # --- Asignaciones validadas → DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES ---
     "especializacion en gobierno y gerencia territorial": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
     # --- Programas con NBC Economía → ESCUELA DE NEGOCIOS ---
     "especializacion en proyectos de inversion": "ESCUELA DE NEGOCIOS",
@@ -4981,7 +4981,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en lenguaje y pedagogia de proyectos": "INSTITUTO DE IDIOMAS",
     "especializacion en pedagogia del lenguaje con enfasis en produccion de materiales": "INSTITUTO DE IDIOMAS",
     "licenciatura en etnoeducacion con enfasis en comunicacion y linguistica": "INSTITUTO DE IDIOMAS",
-    # ══ Retenidos y dudas resueltos ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Responsabilidad social → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
     "especializacion en gerencia de la responsabilidad social empresarial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     "especializacion en gestion de la responsabilidad social empresarial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
@@ -5034,7 +5034,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en intervencion del lenguaje infantil": "CIENCIAS DE LA SALUD",
     "especializacion en desordenes del lenguaje oral y lecto escrito en poblacion infantil": "CIENCIAS DE LA SALUD",
     "tecnologia en terapia del lenguaje": "CIENCIAS DE LA SALUD",
-    # ══ Últimas incoherencias resueltas ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Responsabilidad social (ProgramasUN 53345 → HUMANIDADES) → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
     "especializacion en responsabilidad social empresarial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     "maestria en gerencia de la responsabilidad social y sostenibilidad empresarial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
@@ -5054,7 +5054,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Pedagogía y didáctica de la lengua materna → INSTITUTO DE IDIOMAS ---
     "especializacion en pedagogia de la lengua materna": "INSTITUTO DE IDIOMAS",
     "especializacion en didactica de la lengua materna": "INSTITUTO DE IDIOMAS",
-    # ══ Auditoría de diccionarios resuelta ══
+    # ══ Asignaciones por nombre alineadas con las reglas de los diccionarios ══
     # --- Mercadeo y comunicación comercial (NBC Publicidad) → ESCUELA DE NEGOCIOS ---
     "tecnica profesional en procesos comunicativos y comerciales": "ESCUELA DE NEGOCIOS",
     "tecnica profesional en mercadeo y comunicacion comercial": "ESCUELA DE NEGOCIOS",
@@ -5197,7 +5197,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnico profesional en animacion y multimedia": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
     "tecnologia en animacion para medios digitales": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
     "tecnologia en edicion y animacion de medios audiovisuales": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
-    # ══ Auditoría frente a ProgramasUN resuelta ══
+    # ══ Asignaciones por nombre alineadas con ProgramasUN ══
     # --- Formulación y evaluación de proyectos (como 'diseño y evaluación de proyectos' de UniNorte) → INGENIERIAS ---
     "especializacion en formulacion y evaluacion de proyectos publicos y privados": "INGENIERIAS",
     "tecnologia en evaluacion de proyectos": "INGENIERIAS",
@@ -5207,7 +5207,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en formulacion y evaluacion de proyectos de inversion publica y privada": "ESCUELA DE NEGOCIOS",
     # --- Logística (criterio logística → NEGOCIOS) → ESCUELA DE NEGOCIOS ---
     "especializacion tecnologica en logistica y distribucion fisica internacional": "ESCUELA DE NEGOCIOS",
-    # ══ Lengua, literatura e idiomas revisados ══
+    # ══ Lengua, literatura e idiomas ══
     # --- Comunicación y lenguaje en el deficiente auditivo (rehabilitación) → CIENCIAS DE LA SALUD ---
     "maestria en comunicacion y lenguaje en el deficiente auditivo": "CIENCIAS DE LA SALUD",
     # --- Educación básica/preescolar con énfasis SOLO en idioma (el énfasis mixto —humanidades, matemáticas, ciencias, lengua y literatura— sigue en EDUCACION) → INSTITUTO DE IDIOMAS ---
@@ -5299,7 +5299,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestria en estudios literarios": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     # --- Pedagogía de la creación literaria (didáctica de la literatura) → INSTITUTO DE EDUCACION ---
     "especializacion en pedagogia de la creacion literaria": "INSTITUTO DE EDUCACION",
-    # ══ Auditoría de diccionarios resuelta ══
+    # ══ Asignaciones por nombre alineadas con las reglas de los diccionarios ══
     # --- Docencia y enseñanza de las matemáticas (como la de física, química, biología y ciencias naturales) → INSTITUTO DE EDUCACION ---
     "especializacion en docencia de la matematica": "INSTITUTO DE EDUCACION",
     "especializacion en docencia de la matematica y de la fisica": "INSTITUTO DE EDUCACION",
@@ -6167,7 +6167,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- Ingeniería de sonido y de audio → INGENIERIAS (también la acústica y el mantenimiento de equipos, sin override) ---
     "ingenieria de audio": "INGENIERIAS",
     "ingenieria de sonido": "INGENIERIAS",
-    # ══ Auditoría ProgramasUN y diccionarios: decisiones ══
+    # ══ Asignaciones por nombre alineadas con ProgramasUN y los diccionarios ══
     # --- gestión de la innovación, inteligencia de negocios, producción artesanal, gerencia de producción, operaciones contra incendio → INGENIERIAS ---
     "especializacion en gestion de la innovacion del sistema moda": "INGENIERIAS",
     "especializacion en gestion de la innovacion organizacional": "INGENIERIAS",
@@ -6223,7 +6223,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     # --- lectura y escritura → INSTITUTO DE IDIOMAS ---
     "maestria en lectura y escritura": "INSTITUTO DE IDIOMAS",
     # --- teología, náutica y aeronáutica (salvo la ingeniería aeronáutica, que sigue en INGENIERIAS) → OTRO ---
-    # ══ Ajustes solicitados ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Producción gráfica → ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO ---
     "especializacion en gerencia de produccion grafica": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
     # --- Finanzas y administración (confirmados) → ESCUELA DE NEGOCIOS ---
@@ -6256,7 +6256,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestria en ciencias de la ingenieria": "INGENIERIAS",
     "maestria en ingenieria ciencia y tecnologia": "INGENIERIAS",
     "maestria en ingenieria y ciencias": "INGENIERIAS",
-    # ══ Listas de programas, asignaciones y decisiones ══
+    # ══ Listas de programas por división ══
     # --- CIENCIAS DE LA SALUD ---
     "anatomia y fisiologia del aparato reproductor femenino": "CIENCIAS DE LA SALUD",
     "anticoncepcion y planificacion familiar": "CIENCIAS DE LA SALUD",
@@ -7381,7 +7381,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestria en salud colectiva": "CIENCIAS DE LA SALUD",
     # ══ Educación para la inclusión con énfasis en políticas públicas → EDUCACIÓN ══
     "maestria en educacion para la inclusion con enfasis en politicas publicas": "INSTITUTO DE EDUCACION",
-    # ══ Auditoría externa de OTRO: programas integrados a su división ══
+    # ══ Programas antes en OTRO, integrados a su división ══
     # Administración de empresas agropecuarias y agronegocios → DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES
     "especializacion en gerencia del servicio de extension rural": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
     # Administración de empresas agropecuarias y agronegocios → ESCUELA DE NEGOCIOS
@@ -7839,7 +7839,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "medios de comunicacion pastoral": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     # Agronomía y producción agrícola → INGENIERIAS
 
-    # ══ Auditoría de similares, errores y OTRO resuelta ══
+    # ══ Programas similares y programas de OTRO: asignaciones validadas ══
     # --- → CIENCIAS BASICAS ---
     "administracion ambiental y de los recursos naturales": "CIENCIAS BASICAS",
     "administracion de recursos costeros y marinos": "CIENCIAS BASICAS",
@@ -8070,7 +8070,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnologia en procesos agroindustriales": "INGENIERIAS",  # vale esta división, no la del encabezado
     "tecnologia en produccion agroindustrial": "INGENIERIAS",  # vale esta división, no la del encabezado
 
-    # ══ Familia agro y auditoría de diccionarios resueltas ══
+    # ══ Familia agro: asignaciones alineadas con los diccionarios ══
     # --- → INGENIERIAS (antes ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO) ---
     "tecnologia en construccion para la conservacion del patrimonio cultural cafetero": "INGENIERIAS",
     # --- → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
@@ -8082,8 +8082,8 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnica profesional en piscicultura continental": "OTRO",
     "tecnologia en manejo y cultivo del caucho": "OTRO",
 
-    # ══ Auditoría de diccionarios: confirmación de divisiones ya verificadas que
-    #    contradecían su regla NBC y no tenían override (se sostenían solo por el SNIES en la retroalimentación) ══
+    # ══ Divisiones verificadas que contradecían su regla NBC y no tenían override (se sostenían solo por el SNIES
+    #    en la retroalimentación) ══
     "maestria en gerencia de la transformacion digital y analitica de negocios": "ESCUELA DE NEGOCIOS",
     "tecnologia en diseno de calzado y marroquineria": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
     "tecnologia naval en oceanofrafia fisica": "INGENIERIAS",
@@ -8102,7 +8102,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestria en educacion psicopedagogia": "INSTITUTO DE EDUCACION",
     "maestria en politica derecho y gestion ambiental": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
 
-    # ══ Decisiones ══
+    # ══ Asignaciones por nombre validadas ══
     # --- Neuropsicología (también la clínica) → HUMANIDADES; frutas y hortalizas (producción primaria) → OTRO ---
     "tecnica profesional en produccion de frutas y hortalizas": "OTRO",  # producción primaria → OTRO, como el resto de frutas y hortalizas
     "maestria en neuropsicologia": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
@@ -8146,5 +8146,18 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en headhunting y retencion del talento": "ESCUELA DE NEGOCIOS",
     "especializacion en negociacion y toma de decisiones": "ESCUELA DE NEGOCIOS",
 
+    # --- Gestión del riesgo de desastres → INGENIERIAS ---
     "especializacion tecnologica en gestion del riesgo de desastres": "INGENIERIAS",
+    # --- Cambio climático (mitigación y adaptación) → CIENCIAS BASICAS ---
+    "maestria en mitigacion y adaptacion al cambio climatico": "CIENCIAS BASICAS",
+    # --- Auditoría internacional y compliance → ESCUELA DE NEGOCIOS ---
+    "especializacion en auditoria internacional y compliance": "ESCUELA DE NEGOCIOS",
+    # --- Prácticas corporales → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
+    "especializacion en practicas corporales expandidas": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
+
+    # --- Gestión de recursos aeroespaciales → INGENIERIAS ---
+    "tecnologia en gestion de recursos aeroespaciales": "INGENIERIAS",
+
+    "especializacion en compliance": "ESCUELA DE NEGOCIOS",
+    "tecnico profesional en preparacion fisica deportiva": "CIENCIAS DE LA SALUD",
 }

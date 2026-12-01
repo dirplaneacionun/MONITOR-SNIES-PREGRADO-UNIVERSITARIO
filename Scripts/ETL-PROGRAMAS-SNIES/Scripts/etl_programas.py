@@ -90,6 +90,7 @@ def setup_console_streams() -> None:
 
 
 def setup_logging() -> None:
+    """Configura el registro del ETL: mensajes en consola (Rich) con la hora de cada línea."""
     logging.basicConfig(
         level=logging.INFO,
         format="%(message)s",

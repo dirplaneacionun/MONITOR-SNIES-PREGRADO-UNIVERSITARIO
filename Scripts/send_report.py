@@ -33,6 +33,7 @@ from __future__ import annotations
 import contextlib
 import logging
 import os
+import re
 import smtplib
 import socket
 import ssl
@@ -67,7 +68,12 @@ _ERRORES_TRANSITORIOS = (smtplib.SMTPServerDisconnected, smtplib.SMTPConnectErro
                          ssl.SSLError, socket.gaierror)
 DASHBOARD_URL = "https://dirplaneacionun.github.io/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/"
 # Ancho máximo del mensaje (px). Gmail y Outlook web lo ajustan al panel de lectura; Outlook de escritorio lo respeta tal cual.
-ANCHO_CORREO = 900
+ANCHO_CORREO = 1000
+# Ancho de las tablas (px): el del mensaje menos los márgenes y bordes de la tarjeta. Las columnas se reparten este ancho; en
+# pantallas más anchas la tabla ocupa todo el de su tarjeta, y en pantallas angostas conserva ANCHO_MINIMO_COLUMNA px por
+# columna (80 en las tablas de menos de 5 columnas) y se desplaza dentro de la tarjeta.
+ANCHO_TABLA = ANCHO_CORREO - 50
+ANCHO_MINIMO_COLUMNA = 135
 # Tamaño máximo del HTML del correo (bytes): Gmail recorta desde ~102 KB; el margen cubre variaciones de medición
 LIMITE_HTML = 95 * 1024
 
@@ -92,9 +98,11 @@ _INICIO = [("NOMBRE_INSTITUCION", "INSTITUCIÓN"), ("NOMBRE_DEL_PROGRAMA", "PROG
            ("DEPARTAMENTO_OFERTA_PROGRAMA", "DEPARTAMENTO"), ("MODALIDAD", "MODALIDAD")]
 _FINAL = [("DIVISION_UNINORTE", "DIVISIÓN DE UNINORTE")]
 
-# Ancho sugerido de algunas columnas de las tablas (las demás se reparten el espacio restante): el programa y los cambios
-# detectados, que van uno por línea, llevan los textos más largos.
-ANCHO_COLUMNA = {"NOMBRE_DEL_PROGRAMA": "22%", "CAMBIO_DETECTADO": "27%"}
+# Peso relativo del ancho de cada columna de las tablas (ver _anchos): el programa y los cambios detectados, que llevan los
+# textos más largos, tienen las columnas más anchas; el tipo de novedad, la más angosta.
+ANCHO_COLUMNA = {"NOMBRE_INSTITUCION": 150, "NOMBRE_DEL_PROGRAMA": 190, "NIVEL_DE_FORMACION": 110,
+                 "DEPARTAMENTO_OFERTA_PROGRAMA": 105, "MODALIDAD": 115, "TIPO_NOVEDAD": 85, "CAMBIO_DETECTADO": 190,
+                 "DIVISION_UNINORTE": 135, "GRUPO": 350, "NUEVOS": 200, "MODIFICADOS": 200, "INACTIVOS": 200}
 
 SECCIONES = {
     "nuevos": {
@@ -235,39 +243,65 @@ def _subtitulo(texto: str) -> str:
     return f'<p style="margin:4px 0 10px;font-family:{FUENTE};font-size:12px;line-height:1.5;color:{TEXTO2};">{texto}</p>'
 
 
+_SIN_ESPACIO = re.compile(r"([,/])(?=[^\s,/])")
+
+
+def _con_cortes(texto: str) -> str:
+    """
+    Texto (ya escapado) con un punto de corte opcional (<wbr>) tras las comas y barras que el SNIES escribe sin espacio
+    (p. ej., "COMUNICACION,DESARROLLO" o "INVESTIGACION/CREACION"): la línea puede partirse ahí si la columna lo necesita,
+    sin cortar palabras. Si no hace falta, el texto se ve igual.
+    """
+    return _SIN_ESPACIO.sub(r"\1<wbr>", texto)
+
+
+def _anchos(columnas) -> list[int]:
+    """
+    Ancho en píxeles de cada columna de una tabla: los pesos de ANCHO_COLUMNA repartidos en ANCHO_TABLA (la última columna
+    absorbe el redondeo). Una misma tabla tiene siempre los mismos anchos, de modo que los correos son consistentes entre sí.
+    """
+    pesos = [ANCHO_COLUMNA.get(c, 100) for c, _ in columnas]
+    anchos = [round(p * ANCHO_TABLA / sum(pesos)) for p in pesos]
+    anchos[-1] += ANCHO_TABLA - sum(anchos)
+    return anchos
+
+
 def _tabla(df: pd.DataFrame, columnas, numericas=(), negrita_ultima=False) -> str:
     """
-    Tabla HTML con encabezado negro; `columnas` = [(campo, encabezado)] y `numericas` las columnas alineadas a la
-    derecha. Con `negrita_ultima`, la última fila (total) se muestra en negrita.
+    Tabla HTML con encabezado negro, valores centrados y líneas horizontales y verticales; `columnas` = [(campo,
+    encabezado)] y `numericas` las columnas cuyas cifras no se parten en dos líneas. Cada columna tiene un ancho fijo
+    (ver _anchos): el texto largo se ajusta en varias líneas dentro de su columna. Con `negrita_ultima`, la última fila
+    (total) se muestra en negrita.
     """
-    # Tablas de novedades (5 o más columnas): letra y márgenes algo menores para que quepan en el ancho del correo;
-    # las tres usan el mismo tamaño aunque difieran en número de columnas
+    # Tablas de novedades (5 o más columnas): letra y márgenes algo menores para que quepan en el ancho del correo
     compacta = len(columnas) >= 5
     letra_th, margen = ("10px", "6px") if compacta else ("11px", "10px")
     th = (f"background:{NEGRO};color:#FFFFFF;font-family:{FUENTE};font-size:{letra_th};font-weight:700;"
-          f"letter-spacing:.04em;padding:9px {margen};")
-    alinear = lambda c: "right" if c in numericas else "left"  # noqa: E731
-    cab = "".join(f'<th style="{th}text-align:{alinear(c)};'
-                  f'{f"width:{ANCHO_COLUMNA[c]};" if compacta and c in ANCHO_COLUMNA else ""}">{escape(t)}</th>' for c, t in columnas)
+          f"letter-spacing:.04em;padding:9px {margen};border:1px solid {LINEA_SOBRE_NEGRO};text-align:center;")
+    # Ancho de cada columna en porcentaje de la tabla (equivale a sus píxeles de _anchos cuando la tabla mide ANCHO_TABLA)
+    cab = "".join(f'<th width="{a * 100 / ANCHO_TABLA:.1f}%" style="{th}width:{a * 100 / ANCHO_TABLA:.1f}%;box-sizing:border-box;">'
+                  f"{escape(t)}</th>" for (_, t), a in zip(columnas, _anchos(columnas)))
     # Los estilos van en línea, no en el bloque <style>: Outlook no aplica sus reglas a las celdas, que se mostraban
-    # con la letra por defecto, sin márgenes ni líneas y con las cifras sin alinear. Tipo de letra, tamaño y color van
-    # en la fila (las celdas los heredan), y márgenes y borde en cada celda, con lo que el mensaje pesa lo mínimo para
-    # el límite de Gmail (LIMITE_HTML). Fondo, alineación vertical y alineación de las cifras van como atributos
-    # (bgcolor, valign, align), que todos los clientes respetan.
+    # con la letra por defecto, sin márgenes ni líneas. Tipo de letra, tamaño y color van en la fila (las celdas los
+    # heredan); márgenes y bordes, en cada celda. Fondo, alineación vertical y alineación horizontal van como atributos
+    # (bgcolor, valign, align), que todos los clientes respetan. El mensaje pesa lo mínimo para el límite de Gmail (LIMITE_HTML).
     letra, relleno = ("11px", "6px") if compacta else ("12px", "10px")
     estilo_fila = f"font-family:{FUENTE};font-size:{letra};color:{NEGRO};"
-    estilo_celda = f"padding:7px {relleno};border-bottom:1px solid {BORDE};"
+    estilo_celda = f"padding:7px {relleno};border:1px solid {BORDE};"
     filas = []
     for i, (_, r) in enumerate(df.iterrows()):
         fondo = "#FFFFFF" if i % 2 == 0 else ZEBRA
         negrita = "font-weight:800;" if negrita_ultima and i == len(df) - 1 else ""
         celdas = "".join(
-            (f'<td align="right" style="{estilo_celda}white-space:nowrap;">' if c in numericas else f'<td style="{estilo_celda}">')
-            + f"{escape(_texto(c, r.get(c))).replace(chr(10), '<br>')}</td>" for c, _ in columnas)
-        filas.append(f'<tr valign="top" bgcolor="{fondo}" style="{estilo_fila}{negrita}">{celdas}</tr>')
-    # En pantallas angostas la tabla se desplaza dentro de su tarjeta, sin ensanchar el resto del correo
+            f'<td align="center" style="{estilo_celda}{"white-space:nowrap;" if c in numericas else ""}">'
+            f"{_con_cortes(escape(_texto(c, r.get(c)))).replace(chr(10), '<br>')}</td>" for c, _ in columnas)
+        filas.append(f'<tr valign="middle" bgcolor="{fondo}" style="{estilo_fila}{negrita}">{celdas}</tr>')
+    # En pantallas angostas la tabla conserva un ancho mínimo y se desplaza dentro de su tarjeta (barra deslizadora), en
+    # lugar de comprimir las columnas; en pantallas anchas ocupa todo el ancho de la tarjeta
+    minimo = min(ANCHO_TABLA, (ANCHO_MINIMO_COLUMNA if compacta else 80) * len(columnas))
     return (f'<div style="overflow-x:auto;"><table class="tabla" role="presentation" width="100%" cellpadding="0" '
-            f'cellspacing="0" style="border-collapse:collapse;border:1px solid {BORDE};margin:4px 0;">'
+            f'cellspacing="0" style="width:100%;min-width:{minimo}px;table-layout:fixed;border-collapse:collapse;'
+            f'border:1px solid {BORDE};margin:4px 0;">'
             f"<thead><tr>{cab}</tr></thead><tbody>{''.join(filas)}</tbody></table></div>")
 
 
@@ -614,7 +648,7 @@ def _registrar_rechazados(destinatarios: list[str], rechazados) -> int:
 
 
 def enviar_reporte(resultados: dict, fecha: date) -> None:
-    """Construye y envía el reporte semanal a DESTINATARIOS (sin adjuntos)."""
+    """Construye y envía el reporte semanal a DESTINATARIOS, en copia oculta y sin adjuntos."""
     remitente = os.environ["SMTP_USER"]
     clave = os.environ["SMTP_PASS"]
     destinatarios = [d.strip() for d in os.environ["DESTINATARIOS"].split(",") if d.strip()]
@@ -622,7 +656,8 @@ def enviar_reporte(resultados: dict, fecha: date) -> None:
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"MONITOR SNIES PREGRADO · UNIVERSITARIO · Reporte del {fecha.strftime('%d/%m/%Y')}"
     msg["From"] = remitente
-    msg["To"] = ", ".join(destinatarios)
+    # Los destinatarios reciben el mensaje en copia oculta: solo figuran en el sobre SMTP (_enviar), no en los encabezados
+    msg["To"] = remitente
     # Alternativas en orden de preferencia creciente: texto plano y luego HTML (el cliente muestra la última que admite)
     msg.attach(MIMEText(construir_texto(resultados, fecha), "plain", "utf-8"))
     # El HTML y el logotipo incrustado van en un multipart/related, que es la alternativa preferida

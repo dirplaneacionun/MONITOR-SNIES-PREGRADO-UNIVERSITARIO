@@ -511,7 +511,8 @@ Se envía a los destinatarios al finalizar una ejecución exitosa que cuenta con
 |---|---|
 | **Asunto** | `MONITOR SNIES PREGRADO · UNIVERSITARIO · Reporte del DD/MM/AAAA` |
 | **Formatos** | Texto plano y HTML (versiones del mismo contenido). El HTML incluye el logotipo institucional incrustado; no lleva archivos adjuntos. |
-| **Identidad visual** | La misma del Dashboard: paleta institucional, tipografía y estilos de tarjetas y tablas. En pantallas angostas, los clientes que admiten estilos incrustados muestran los indicadores en dos columnas y las tablas se desplazan horizontalmente dentro de su tarjeta. El ancho máximo del mensaje es de 900 px y la letra de las tablas no es menor de 10 px. |
+| **Identidad visual** | La misma del Dashboard: paleta institucional, tipografía y estilos de tarjetas y tablas. En pantallas angostas, los clientes que admiten estilos incrustados muestran los indicadores en dos columnas y las tablas se desplazan horizontalmente dentro de su tarjeta. El ancho máximo del mensaje es de 1.000 px y la letra de las tablas no es menor de 10 px. Las tablas ocupan todo el ancho de su tarjeta, con valores centrados, líneas horizontales y verticales y un ancho fijo para cada columna (el texto largo se ajusta en varias líneas), de modo que los correos de distintas ejecuciones tienen la misma apariencia. |
+| **Destinatarios** | Reciben el mensaje en copia oculta: el encabezado *Para* muestra la cuenta remitente y ningún destinatario ve las direcciones de los demás. |
 
 Estructura del mensaje, en orden:
 
@@ -675,7 +676,7 @@ GitHub no permite consultar el valor de un secreto guardado; solo reemplazarlo. 
 ### 16.2 Cambiar los destinatarios
 
 1. Abrir `Settings → Secrets and variables → Actions` y editar `DESTINATARIOS`.
-2. Escribir la lista **completa** de direcciones separadas por coma (el valor reemplaza al anterior).
+2. Escribir la lista **completa** de direcciones separadas por coma (el valor reemplaza al anterior). Cada destinatario recibe el reporte en copia oculta.
 3. Guardar. El cambio se aplica desde la siguiente ejecución.
 
 ### 16.3 Cambiar la cuenta remitente (Gmail)
@@ -889,7 +890,7 @@ Versiones exactas en `requirements.txt` (validadas con Python 3.14):
 | `rich`, `tqdm` | Consola y progreso de las herramientas. |
 | `pillow` | Pruebas (comparación de logotipos). |
 
-El clasificador verifica sus salidas con las versiones exactas de `openpyxl` y `pandas`. Antes de actualizar una biblioteca, ejecutar el flujo completo y confirmar que no hay errores ni cambios inesperados de división. Dependabot abre solicitudes mensuales de actualización; no deben fusionarse sin que pasen las pruebas.
+El clasificador verifica sus salidas con las versiones exactas de `openpyxl` y `pandas`. Antes de actualizar una biblioteca, ejecutar el flujo completo y confirmar que no hay errores ni cambios inesperados de división. Dependabot abre solicitudes mensuales de actualización para el `requirements.txt` de la raíz y para los de las herramientas ETL y de clasificación; no deben fusionarse sin que pasen las pruebas. Las tres listas fijan las mismas versiones de las bibliotecas que comparten.
 
 ### 24.2 JavaScript del Dashboard (incluidas en `docs/assets/vendor`)
 

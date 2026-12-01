@@ -516,10 +516,40 @@ class TestCorreo(unittest.TestCase):
         self.assertEqual(send_report._indicadores(res, fecha)[2][2], "Con 2 cambios")
 
     def test_ancho_del_correo(self):
-        self.assertEqual(send_report.ANCHO_CORREO, 900)
+        self.assertEqual(send_report.ANCHO_CORREO, 1000)
+        self.assertEqual(send_report.ANCHO_TABLA, 950)   # el del mensaje menos los márgenes y bordes de la tarjeta
         html = send_report._cuerpo({"total_activos": 1}, dt.date(2026, 11, 17))
         self.assertIn(f'width="{send_report.ANCHO_CORREO}"', html)
         self.assertIn(f"max-width:{send_report.ANCHO_CORREO}px", html)
+
+    def test_columnas_con_ancho_fijo_y_consistente(self):
+        # Cada tabla reparte ANCHO_TABLA entre sus columnas, con los mismos anchos en cualquier correo
+        for seccion in send_report.SECCIONES.values():
+            anchos = send_report._anchos(seccion["columnas"])
+            self.assertEqual(sum(anchos), send_report.ANCHO_TABLA)
+            self.assertTrue(all(a >= 80 for a in anchos), anchos)
+        res = lambda ids: {"nuevos": self._df(ids).assign(TIPO_NOVEDAD="NUEVO"), "total_activos": 100}   # noqa: E731
+        uno = re.findall(r'<th width="([\d.]+)%"', send_report._cuerpo(res([1713]), dt.date(2026, 11, 17)))
+        varios = re.findall(r'<th width="([\d.]+)%"', send_report._cuerpo(res([1713, 9999, 1711]), dt.date(2026, 11, 24)))
+        self.assertEqual(uno, varios)
+        self.assertGreaterEqual(len(uno), 6)
+
+    def test_valores_centrados_y_lineas_verticales(self):
+        res = {"modificados": self._modificados([1713, 1711, 9999]), "total_activos": 5500, "total_anterior": 5490,
+               "fecha_anterior": dt.date(2026, 7, 21)}
+        html = send_report._cuerpo(res, dt.date(2026, 7, 28))
+        tablas = re.findall(r'<table class="tabla".*?</table>', html, flags=re.S)
+        self.assertEqual(len(tablas), 2)   # novedades por grupo y modificados
+        for tabla in tablas:
+            self.assertIn("border-collapse:collapse", tabla)
+            for celda in re.findall(r"<td[^>]*>", tabla):
+                self.assertIn('align="center"', celda)
+                self.assertIn("border:1px solid", celda)   # bordes en los cuatro lados: líneas horizontales y verticales
+            for celda in re.findall(r"<th [^>]*>", tabla):
+                self.assertIn("text-align:center", celda)
+                self.assertIn("border:1px solid", celda)
+            self.assertNotIn('align="right"', tabla)
+            self.assertNotIn("text-align:left", tabla)
 
     def test_ningun_texto_del_correo_baja_de_10_px(self):
         # Encabezados y cuerpo de las tablas, incluida la de Modificados (la de más columnas), con al menos 10 px
@@ -560,21 +590,21 @@ class TestCorreo(unittest.TestCase):
 
     def test_las_celdas_de_las_tablas_no_dependen_del_bloque_style(self):
         # Outlook no aplica a las celdas las reglas del bloque <style> (letra por defecto, sin márgenes ni líneas y cifras
-        # sin alinear): sin ese bloque, cada fila y cada celda conserva su formato y las cifras siguen a la derecha
+        # sin alinear): sin ese bloque, cada fila y cada celda conserva su formato y sus valores siguen centrados
         res = {"modificados": self._modificados([1713, 1711, 9999]), "total_activos": 5500, "total_anterior": 5490,
                "fecha_anterior": dt.date(2026, 7, 21)}
         html = re.sub(r"<style>.*?</style>", "", send_report._cuerpo(res, dt.date(2026, 7, 28)), flags=re.S)
-        filas = re.findall(r'<tr valign="top"([^>]*)>(.*?)</tr>', html, flags=re.S)
+        filas = re.findall(r'<tr valign="middle"([^>]*)>(.*?)</tr>', html, flags=re.S)
         self.assertGreaterEqual(len(filas), 7)   # 3 de la tabla de grupos (más el total) y 3 de modificados
         for atributos, contenido in filas:
             self.assertIn("font-family:", atributos)
             self.assertIn("font-size:", atributos)
             for celda in re.findall(r"<td[^>]*>", contenido):
                 self.assertIn("padding:", celda)
-                self.assertIn("border-bottom:", celda)
-        # La tabla de grupos alinea sus cifras a la derecha con el atributo align y deja el total en negrita
-        celdas_derecha = [c for c in re.findall(r"<td[^>]*>", html) if 'align="right"' in c]
-        self.assertGreaterEqual(len(celdas_derecha), 12)
+                self.assertIn("border:1px solid", celda)
+        # Las tablas centran sus valores con el atributo align y la de grupos deja el total en negrita
+        celdas_centradas = [c for c in re.findall(r"<td[^>]*>", html) if 'align="center"' in c]
+        self.assertGreaterEqual(len(celdas_centradas), 12)
         self.assertEqual(sum("font-weight:800" in a for a, _ in filas), 1)
 
     def test_el_recorte_reparte_entre_secciones_y_conserva_la_prioridad(self):
@@ -628,6 +658,12 @@ class TestCorreo(unittest.TestCase):
         self.assertNotIn("<script>", html)
         self.assertIn("&lt;script&gt;", html)
 
+    def test_cortes_opcionales_sin_partir_palabras(self):
+        self.assertEqual(send_report._con_cortes("COMUNICACION,DESARROLLO"), "COMUNICACION,<wbr>DESARROLLO")
+        self.assertEqual(send_report._con_cortes("INVESTIGACION/CREACION"), "INVESTIGACION/<wbr>CREACION")
+        self.assertEqual(send_report._con_cortes("BOGOTA, D.C."), "BOGOTA, D.C.")       # con espacio ya hay corte
+        self.assertEqual(send_report._con_cortes("BARRANQUILLA"), "BARRANQUILLA")       # las palabras nunca se parten
+
     def test_envio_sin_adjuntos_y_con_tls_verificado(self):
         capturado = {}
 
@@ -650,6 +686,10 @@ class TestCorreo(unittest.TestCase):
         self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
         self.assertTrue(ctx.check_hostname)
         self.assertEqual(capturado["para"], ["a@example.com", "b@example.com"])
+        # Copia oculta: los destinatarios solo figuran en el sobre SMTP; el encabezado Para lleva la cuenta remitente
+        self.assertIn(b"To: remitente@example.com", capturado["cuerpo"])
+        self.assertNotIn(b"a@example.com", capturado["cuerpo"])
+        self.assertNotIn(b"b@example.com", capturado["cuerpo"])
         self.assertNotIn(b"Content-Disposition: attachment", capturado["cuerpo"])
 
     def test_boton_arriba_y_nota_de_novedades_de_interes(self):
