@@ -680315,15 +680315,50 @@
     "fecha": "2026-11-24",
     "nombre": "ingenieria industrial"
   },
+  "119960": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria agroindustrial",
+    "fecha": "2026-12-01",
+    "nombre": "ingenieria agroindustrial"
+  },
+  "119929": {
+    "division": "CIENCIAS BASICAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en ciencia de datos",
+    "fecha": "2026-12-01",
+    "nombre": "ingenieria en ciencia de datos"
+  },
+  "119928": {
+    "division": "CIENCIAS BASICAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en ciencia de datos",
+    "fecha": "2026-12-01",
+    "nombre": "ingenieria en ciencia de datos"
+  },
+  "119931": {
+    "division": "CIENCIAS BASICAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en ciencia de datos",
+    "fecha": "2026-12-01",
+    "nombre": "ingenieria en ciencia de datos"
+  },
+  "119930": {
+    "division": "CIENCIAS BASICAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en ciencia de datos",
+    "fecha": "2026-12-01",
+    "nombre": "ingenieria en ciencia de datos"
+  },
   "_meta": {
-    "count": 32193,
+    "count": 32198,
     "formato": 4,
     "registro_nombres": true,
     "origenes": {
       "PROGRAMAS_UN": 357,
-      "OVERRIDE": 12787,
+      "OVERRIDE": 12792,
       "HISTORICO": 19049
     },
-    "diccionario": "a8da733ca192"
+    "diccionario": "c5d2e25a197f"
   }
 }
