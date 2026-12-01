@@ -1,3 +1,6 @@
+# La ejecución semanal no se programa aquí con `schedule`: un trabajo de cron-job.org llama a la API de GitHub
+# (POST .../actions/workflows/snies_weekly.yml/dispatches) y activa este flujo. Por eso el nombre del
+# archivo no debe cambiar. También se puede ejecutar a mano desde Actions → "Run workflow".
 name: SNIES Monitor
 
 on:
