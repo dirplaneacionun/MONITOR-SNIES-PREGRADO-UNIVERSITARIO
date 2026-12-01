@@ -99,9 +99,10 @@ _INICIO = [("NOMBRE_INSTITUCION", "INSTITUCIÓN"), ("NOMBRE_DEL_PROGRAMA", "PROG
 _FINAL = [("DIVISION_UNINORTE", "DIVISIÓN DE UNINORTE")]
 
 # Peso relativo del ancho de cada columna de las tablas (ver _anchos): el programa y los cambios detectados, que llevan los
-# textos más largos, tienen las columnas más anchas; el tipo de novedad, la más angosta.
+# textos más largos, tienen las columnas más anchas; el tipo de novedad, la más angosta. El departamento necesita unos
+# 100 px para que su título no se parta en dos líneas ni siquiera con la tabla en su ancho mínimo.
 ANCHO_COLUMNA = {"NOMBRE_INSTITUCION": 150, "NOMBRE_DEL_PROGRAMA": 190, "NIVEL_DE_FORMACION": 110,
-                 "DEPARTAMENTO_OFERTA_PROGRAMA": 105, "MODALIDAD": 115, "TIPO_NOVEDAD": 85, "CAMBIO_DETECTADO": 190,
+                 "DEPARTAMENTO_OFERTA_PROGRAMA": 115, "MODALIDAD": 115, "TIPO_NOVEDAD": 85, "CAMBIO_DETECTADO": 190,
                  "DIVISION_UNINORTE": 135, "GRUPO": 350, "NUEVOS": 200, "MODIFICADOS": 200, "INACTIVOS": 200}
 
 SECCIONES = {
