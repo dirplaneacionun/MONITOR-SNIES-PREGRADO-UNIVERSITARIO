@@ -55,7 +55,7 @@ pycparser==3.12 ; sys_platform == "win32"    # cffi
 requests==2.34.2              # webdriver-manager
 charset-normalizer==3.5.2     # requests
 python-dotenv==1.2.4          # webdriver-manager
-packaging==26.3               # webdriver-manager
+packaging==26.4               # webdriver-manager
 markdown-it-py==4.3.0         # rich
 mdurl==0.1.2                  # markdown-it-py
 Pygments==2.21.0              # rich
