@@ -217,6 +217,8 @@ El Dashboard no requiere inicio de sesión ni instalación. Sus cuatro apartados
 | **Modificados** | Un registro por programa y ejecución, con todos los cambios detectados en créditos, departamento de oferta, nombre, número de periodos, modalidad o costo de matrícula (columna `CAMBIO_DETECTADO`). |
 | **Inactivos** | Programas que estaban activos en la ejecución anterior y ya no figuran en el reporte. |
 
+**Cambio de monitor.** El botón **IR A POSGRADO** del encabezado abre, en la misma pestaña, el Dashboard de posgrado; los filtros no lo modifican.
+
 **Filtros.** La barra superior es común a los cuatro apartados y permanece visible al desplazarse en pantallas de más de 640 px. Contiene, de izquierda a derecha: buscador por programa, institución o código, universidades, programas académicos, departamentos, sectores, modalidades, campos de CINE específico, divisiones, tipos de cambio (solo en Modificados) y fechas. Los filtros se combinan con la condición **Y**, se encadenan (cada lista solo ofrece los valores que tienen resultados) y actualizan de inmediato los indicadores, las gráficas y las tablas.
 
 **Uso básico**

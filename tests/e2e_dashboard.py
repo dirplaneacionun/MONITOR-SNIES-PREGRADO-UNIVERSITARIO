@@ -1774,6 +1774,36 @@ def probar_filtros_plegables(d, base):
             d.set_window_size(1400, 1000)
 
 
+def probar_boton_otro_monitor(d, base):
+    """El encabezado de cada página lleva un botón hacia el monitor del otro universo de programas: enlace absoluto, fuera del menú
+    (los filtros no lo modifican), visible y con un tamaño táctil suficiente también en pantalla angosta."""
+    destino = "https://dirplaneacionun.github.io/MONITOR-SNIES-POSGRADO/"
+    for pagina in ("index.html", "nuevos.html", "modificados.html", "inactivos.html"):
+        d.get(f"{base}/{pagina}#sector=PRIVADO"); time.sleep(2)
+        info = d.execute_script("""const b = document.querySelectorAll('.encabezado .enc-cruce'), n = document.querySelector('.nav a[href^="nuevos.html"]');
+            const r = b[0] ? b[0].getBoundingClientRect() : null;
+            return { cuantos: b.length, href: b[0] && b[0].getAttribute('href'), texto: b[0] && b[0].textContent.trim(), etiqueta: b[0] && b[0].getAttribute('aria-label'),
+                     dentroDelMenu: !!document.querySelector('.nav .enc-cruce'), destino: b[0] && b[0].target, menu: n && n.getAttribute('href'),
+                     visible: !!r && r.width > 0 && r.height > 0 && r.right <= innerWidth };""")
+        verificar(f"botón · {pagina} · un solo botón con el enlace del otro monitor", info["cuantos"] == 1 and info["href"] == destino, str(info))
+        verificar(f"botón · {pagina} · texto y nombre accesible", (info["texto"] or "").startswith("IR A POSGRADO") and "Monitor SNIES Posgrado" in (info["etiqueta"] or ""), str(info))
+        verificar(f"botón · {pagina} · fuera del menú, abre en la misma pestaña y visible", not info["dentroDelMenu"] and not info["destino"] and info["visible"], str(info))
+        verificar(f"botón · {pagina} · los filtros cambian el menú pero no el botón", "sector=PRIVADO" in (info["menu"] or "") and info["href"] == destino, str(info))
+        # Un clic navega a la dirección del botón (se intercepta para no salir del sitio de pruebas)
+        ir = d.execute_script("""const b = document.querySelector('.enc-cruce'); let ir = null;
+            b.addEventListener('click', (e) => { e.preventDefault(); ir = b.href; }, { once: true }); b.click(); return ir;""")
+        verificar(f"botón · {pagina} · el clic lleva a la dirección del otro monitor", ir == destino, str(ir))
+    d.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 900, "deviceScaleFactor": 2, "mobile": True})
+    try:
+        d.get(f"{base}/index.html"); time.sleep(2)
+        m = d.execute_script("""const r = document.querySelector('.enc-cruce').getBoundingClientRect();
+            return { ancho: Math.round(r.width), alto: Math.round(r.height), dentro: r.left >= 0 && r.right <= innerWidth, desborde: document.documentElement.scrollWidth > document.documentElement.clientWidth };""")
+        verificar("botón · móvil · dentro de la pantalla, sin desplazamiento horizontal y con tamaño táctil", m["dentro"] and not m["desborde"] and m["alto"] >= 36 and m["ancho"] >= 150, str(m))
+    finally:
+        d.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})
+        d.set_window_size(1400, 1000)
+
+
 def probar_politica_de_contenido(d, base):
     """La política de seguridad está activa: bloquea scripts en línea y externos, y el Dashboard funciona sin violaciones."""
     for pagina in ("index.html", "modificados.html"):
@@ -2317,6 +2347,7 @@ def main():
         probar_histogramas_costo(d, base)
         probar_movil(d, base)
         probar_filtros_plegables(d, base)
+        probar_boton_otro_monitor(d, base)
         probar_politica_de_contenido(d, base)
     finally:
         d.quit()

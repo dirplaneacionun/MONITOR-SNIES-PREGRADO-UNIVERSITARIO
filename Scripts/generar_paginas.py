@@ -21,6 +21,8 @@ def v(rel):
     """Sufijo de versión según el contenido: el navegador descarga de nuevo el archivo solo si cambió."""
     return f"{rel}?v={hashlib.sha256((DOCS / rel).read_bytes()).hexdigest()[:10]}"
 SUB = "Programas Académicos Universitarios de Pregrado en Colombia"
+# Botón del encabezado hacia el monitor del otro universo de programas (es navegación del usuario, no una solicitud del Dashboard)
+OTRO_MONITOR = {"texto": "IR A POSGRADO", "url": "https://dirplaneacionun.github.io/MONITOR-SNIES-POSGRADO/", "nombre": "Monitor SNIES Posgrado"}
 
 # Mapa de importación de los módulos de la exportación a Excel (write-excel-file y fflate): script en línea, autorizado en la política de seguridad
 # por su huella SHA-256 (si el texto cambia, la huella se recalcula al generar las páginas).
@@ -62,7 +64,10 @@ HEAD = '''<!doctype html>
             <h1 class="enc-titulo">{h1}</h1>{sub}
           </div>
         </div>
-        {total}
+        <div class="enc-acciones">
+          {cruce}
+          {total}
+        </div>
       </div>
       <nav class="nav" aria-label="Apartados">
 {nav}
@@ -83,6 +88,13 @@ FOOT = '''
 </body>
 </html>
 '''
+
+
+def cruce():
+    """Botón del encabezado que lleva al monitor del otro universo de programas (enlace absoluto, misma pestaña)."""
+    m = OTRO_MONITOR
+    return (f'<a class="enc-cruce" href="{m["url"]}" title="{m["nombre"]}" aria-label="Ir al {m["nombre"]}">'
+            f'{m["texto"]} <span aria-hidden="true">→</span></a>')
 
 
 def nav(activa):
@@ -180,7 +192,7 @@ def main() -> None:
     ]
     html = HEAD.format(css=v("assets/estilos.css"), css_fp=v("assets/vendor/flatpickr/flatpickr.min.css"), title="PROGRAMAS ACADÉMICOS ACTIVOS", desc="Monitor de programas académicos universitarios de pregrado en Colombia (SNIES)",
                        body="", h1="MONITOR SNIES PREGRADO · UNIVERSITARIO", sub=f'\n          <p class="enc-sub">{SUB}</p>',
-                       total='<div class="enc-total"><div class="et">ÚLTIMA EJECUCIÓN</div><div class="ev" id="ultima">–</div><div class="es"></div></div>', nav=nav("index.html"))
+                       cruce=cruce(), total='<div class="enc-total"><div class="et">ÚLTIMA EJECUCIÓN</div><div class="ev" id="ultima">–</div><div class="es"></div></div>', nav=nav("index.html"))
     html += "\n".join(cuerpo) + FOOT.format(scripts=scripts(["comun", "activos", "nuevos", "modificados", "inactivos"], "inicio"))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
 
@@ -238,7 +250,7 @@ def main() -> None:
                  '    </section>')
         html = HEAD.format(css=v("assets/estilos.css"), css_fp=v("assets/vendor/flatpickr/flatpickr.min.css"), title=p["ht"], desc=f'{p["t"].capitalize()} · Monitor SNIES de programas universitarios de pregrado',
                            body=f' data-tipo="{tipo}"', h1=p["t"], sub=f'\n          <p class="enc-sub">{SUB}</p>',
-                           total='<div class="enc-total" aria-live="polite"><div class="et">TOTAL</div><div class="ev" id="total">–</div><div class="es" id="total-s"></div></div>',
+                           cruce=cruce(), total='<div class="enc-total" aria-live="polite"><div class="et">TOTAL</div><div class="ev" id="total">–</div><div class="es" id="total-s"></div></div>',
                            nav=nav(f"{tipo}.html"))
         html += "\n" + "\n".join(c) + FOOT.format(scripts=scripts(["comun", tipo], "detalle"))
         (DOCS / f"{tipo}.html").write_text(html, encoding="utf-8")

@@ -177,13 +177,13 @@ El procedimiento de asignación se describe en la [sección 20](#20-clasificaci�
 
 ## 3. Estructura general
 
-El Dashboard es un sitio web estático: <https://dirplaneacionun.github.io/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/>. No requiere inicio de sesión ni instalación, y no realiza solicitudes a servicios externos.
+El Dashboard es un sitio web estático: <https://dirplaneacionun.github.io/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/>. No requiere inicio de sesión ni instalación, y no realiza solicitudes a servicios externos. El único enlace a otro sitio es el botón del encabezado que lleva al Dashboard de posgrado (véase la zona *Encabezado*); es una navegación del usuario, el Dashboard no consulta ni carga ese sitio.
 
 Todas las páginas comparten la misma estructura:
 
 | Zona | Contenido |
 |---|---|
-| **Encabezado** | Logotipo institucional, título de la página, subtítulo y un cuadro a la derecha: *ÚLTIMA EJECUCIÓN* con la fecha en Inicio, o *TOTAL* con el número de registros filtrados en las páginas de detalle. |
+| **Encabezado** | Logotipo institucional, título de la página, subtítulo y un cuadro a la derecha: *ÚLTIMA EJECUCIÓN* con la fecha en Inicio, o *TOTAL* con el número de registros filtrados en las páginas de detalle. A su izquierda, el botón **IR A POSGRADO** abre, en la misma pestaña, el Dashboard de posgrado (en el de posgrado, el botón es **IR A PREGRADO**); los filtros no lo modifican. |
 | **Menú** | Cuatro apartados: **INICIO**, **NUEVOS**, **MODIFICADOS** e **INACTIVOS**. El apartado activo se destaca con una línea roja. |
 | **Barra de filtros** | Buscador, filtros desplegables, selector de fechas, botón **LIMPIAR FILTROS** y contador de registros. Permanece visible al desplazarse por la página (en pantallas de más de 640 px). |
 | **Contenido** | Indicadores (solo en Inicio), tarjetas de gráficas y tablas. |

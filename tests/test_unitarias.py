@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "Scripts"))
 import catalogos  # noqa: E402
 import completar_modificados  # noqa: E402
 import generar_dashboard  # noqa: E402
+import generar_paginas  # noqa: E402
 import historico  # noqa: E402
 import reclasificar  # noqa: E402
 import run_snies  # noqa: E402
@@ -1299,6 +1300,26 @@ class TestSeguridadDelSitio(unittest.TestCase):
         recolector.feed(html)
         return recolector.scripts
 
+    def test_boton_hacia_el_otro_monitor_en_el_encabezado(self):
+        """Cada página lleva en su encabezado un único botón hacia el monitor del otro universo de programas, fuera del menú."""
+        docs = Path(__file__).resolve().parent.parent / "docs"
+        destino = "https://dirplaneacionun.github.io/MONITOR-SNIES-POSGRADO/"
+        self.assertEqual(generar_paginas.OTRO_MONITOR["url"], destino)
+        self.assertNotEqual(destino, send_report.DASHBOARD_URL)   # no es el sitio propio
+        for nombre in self.PAGINAS:
+            html = (docs / f"{nombre}.html").read_text(encoding="utf-8")
+            encabezado = re.search(r'<header class="encabezado">.*?</header>', html, re.S).group(0)
+            botones = re.findall(r'<a class="enc-cruce"[^>]*>.*?</a>', encabezado, re.S)
+            self.assertEqual(len(botones), 1, nombre)
+            self.assertIn(f'href="{destino}"', botones[0])
+            self.assertIn("IR A POSGRADO", botones[0])
+            self.assertIn('aria-label="Ir al Monitor SNIES Posgrado"', botones[0])
+            self.assertNotIn("target=", botones[0])   # misma pestaña
+            self.assertNotIn("enc-cruce", re.search(r"<nav.*?</nav>", encabezado, re.S).group(0))   # el menú conserva los filtros; el botón no
+            self.assertLess(encabezado.index("enc-cruce"), encabezado.index("enc-total"))   # a la izquierda del cuadro de ejecución
+        # El enlace no es una solicitud del Dashboard: la política de contenido no cambia
+        self.assertIn("connect-src 'self'", generar_paginas.CSP)
+
     def test_politica_de_contenido_y_huella_del_mapa_de_importacion(self):
         import base64
         import hashlib
@@ -1316,7 +1337,8 @@ class TestSeguridadDelSitio(unittest.TestCase):
             self.assertEqual(len(en_linea), 1)
             huella = "sha256-" + base64.b64encode(hashlib.sha256(en_linea[0].encode()).digest()).decode()
             self.assertIn(f"'{huella}'", politica.group(1))
-            self.assertNotRegex(html, r'(?:src|href)="https?://')   # ningún recurso externo
+            # Ningún recurso externo: el único enlace absoluto es el botón hacia el otro monitor (navegación del usuario, no un recurso)
+            self.assertNotRegex(re.sub(r'<a class="enc-cruce"[^>]*>', "", html), r'(?:src|href)="https?://')
 
     def test_dependabot_cubre_acciones_y_librerias(self):
         texto = (Path(__file__).resolve().parent.parent / ".github" / "dependabot.yml").read_text(encoding="utf-8")

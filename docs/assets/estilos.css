@@ -81,6 +81,11 @@ a { color: inherit; }
 .enc-total .et { font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .08em; color: var(--texto-sobre-negro); text-transform: uppercase; }
 .enc-total .ev { font-size: 24px; line-height: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .enc-total .es { font-size: 11px; line-height: 16px; min-height: 16px; color: var(--texto-sobre-negro); }
+/* Botón hacia el monitor del otro universo de programas (posgrado o pregrado): a la izquierda del cuadro de ejecución */
+.enc-acciones { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; }
+.enc-cruce { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--rojo); color: var(--blanco); border: 1px solid rgba(255, 255, 255, .25); border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+.enc-cruce:hover { background: var(--rojo-hover); }
+.enc-cruce:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 2px; }
 .nav { display: flex; gap: 4px; margin-top: 16px; overflow-x: auto; }
 .nav a { text-decoration: none; padding: 10px 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--texto-sobre-negro); border-radius: 8px 8px 0 0; white-space: nowrap; border-top: 3px solid transparent; }
 .nav a:hover { color: var(--blanco); background: rgba(255, 255, 255, .08); }
@@ -242,6 +247,8 @@ span.flatpickr-weekday { color: var(--texto-2) !important; font-weight: 700; }
   .filtros:not(.plegada) .filtros-toggle::after { transform: rotate(180deg); margin-top: -4px; }
   .filtros.plegada .ms, .filtros.plegada .btn-limpiar { display: none; }
   .enc-textos { padding-left: 0; border-left: 0; }
+  .enc-acciones { width: 100%; justify-content: flex-start; }
+  .enc-cruce { width: 100%; justify-content: center; }
   .kpis { grid-template-columns: 1fr; }
   .filtros { position: static; }
   .ms, .ms-btn { width: 100%; max-width: none; }
