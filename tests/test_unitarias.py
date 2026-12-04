@@ -708,10 +708,9 @@ class TestCorreo(unittest.TestCase):
         self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
         self.assertTrue(ctx.check_hostname)
         self.assertEqual(capturado["para"], ["a@example.com", "b@example.com"])
-        # Copia oculta: los destinatarios solo figuran en el sobre SMTP; el encabezado Para lleva la cuenta remitente
-        self.assertIn(b"To: remitente@example.com", capturado["cuerpo"])
-        self.assertNotIn(b"a@example.com", capturado["cuerpo"])
-        self.assertNotIn(b"b@example.com", capturado["cuerpo"])
+        # Destinatarios visibles: el encabezado Para lista a todos y no hay copia oculta
+        self.assertIn(b"To: a@example.com, b@example.com", capturado["cuerpo"])
+        self.assertNotIn(b"Bcc:", capturado["cuerpo"])
         self.assertNotIn(b"Content-Disposition: attachment", capturado["cuerpo"])
 
     def test_boton_arriba_y_nota_de_novedades_de_interes(self):
