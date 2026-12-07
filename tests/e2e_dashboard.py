@@ -1584,6 +1584,37 @@ def verificar_cambios_contra_el_historico(mod):
               not malos and all(revisados.values()), f"{len(malos)} discrepancias: {malos[:3]}")
 
 
+def probar_ejecucion_sin_registros(d, base):
+    """
+    Una ejecución sin registros del apartado (p. ej., sin programas nuevos) es un resultado válido: al elegirla se conserva
+    la fecha y se muestra cero, igual que la tarjeta de Inicio; no se reemplaza por todas las fechas.
+    """
+    for tipo in ("nuevos", "modificados", "inactivos"):
+        con = set(NOV[tipo]["FECHA_DE_OBTENCION"])
+        vacias = [f for f in C["fechas_ejecucion"] if f >= min(con) and f not in con]
+        if not vacias:
+            continue
+        f = vacias[-1]
+        texto = f"{f[8:10]}/{f[5:7]}/{f[:4]}"
+        d.get("about:blank")
+        q = Pagina(d, base, f"{tipo}.html#fecha={f}")
+        q.nombre = tipo
+        comparar_detalle(q, tipo, "ejecución sin registros", {}, fechas=[f])
+        verificar(f"{tipo} · ejecución sin registros · conserva la fecha elegida",
+                  d.current_url.endswith(f"#fecha={f}") and etiqueta_fechas(q) == texto, f"{d.current_url} · {etiqueta_fechas(q)}")
+        marcada = q.js("document.querySelector('.fs-btn').click(); const x = [...document.querySelectorAll('.fs .flatpickr-day.selected')].map(e => e.textContent);"
+                       "document.querySelector('.fs-btn').click(); return x;")
+        verificar(f"{tipo} · ejecución sin registros · el calendario la muestra marcada", marcada == [str(int(f[8:10]))], str(marcada))
+        # Desde Inicio, la tarjeta lleva esa misma fecha y el apartado muestra el mismo cero
+        d.get("about:blank")
+        Pagina(d, base, f"index.html#fecha={f}")
+        d.find_element(By.CSS_SELECTOR, f".kpi.k-{tipo}").click(); time.sleep(0.5); q.esperar_listo()
+        comparar_detalle(q, tipo, "ejecución sin registros desde la tarjeta de Inicio", {}, fechas=[f])
+        d.find_element(By.CSS_SELECTOR, ".fs-quitar").click(); time.sleep(0.5); q.esperar_listo()
+        comparar_detalle(q, tipo, "ejecución sin registros · restablecer fechas", {})
+        verificar(f"{tipo} · ejecución sin registros · errores de consola", not q.errores(), str(q.errores()[:3]))
+
+
 def probar_url(d, base):
     """Filtros en la dirección: carga, normalización, recarga, cambio de apartado, edición manual y limpieza."""
     ultima = C["ultima_ejecucion"]
@@ -2337,6 +2368,7 @@ def main():
         probar_orden_filtros(d, base)
         probar_persistencia(d, base)
         probar_url(d, base)
+        probar_ejecucion_sin_registros(d, base)
         probar_fecha_unica(d, base)
         probar_consistencia_visual(d, base)
         probar_colores_series(d, base)

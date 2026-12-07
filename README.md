@@ -34,7 +34,7 @@ Cada ejecución descarga el reporte oficial, lo normaliza, clasifica cada progra
 
 | Capacidad | Descripción |
 |---|---|
-| Descarga automatizada | Obtiene el reporte de programas del portal del SNIES con los filtros: institución activa, programa activo, nivel académico pregrado y nivel de formación universitario. Verifica después que cada fila cumpla esos filtros. |
+| Descarga automatizada | Obtiene el reporte de programas (`Programas.xlsx`) del portal del SNIES (<https://hecaa.mineducacion.gov.co/consultaspublicas/programas>) con los filtros: institución activa, programa activo, nivel académico pregrado y nivel de formación universitario. Verifica después que cada fila cumpla esos filtros. |
 | Normalización | Unifica encabezados y valores (mayúsculas, sin tildes, conservando la Ñ), valida el esquema, excluye filas con código SNIES inválido o repetido y tipifica fechas y números. |
 | Clasificación por división | Asigna a cada programa una división académica de la Universidad del Norte mediante un sistema de votación ponderada de tres capas, con reglas verificables y listas de revisión. |
 | Detección de novedades | Compara cada ejecución con la anterior: programas nuevos (incluidos los reactivados), inactivos y modificados (créditos, departamento de oferta, nombre, número de periodos, modalidad y costo de matrícula). |
