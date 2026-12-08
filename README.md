@@ -115,7 +115,7 @@ En Linux o macOS, la activación del entorno virtual es `source .venv/bin/activa
 |---|---|---|
 | `SMTP_USER` | Para enviar correo | Dirección de la cuenta remitente. También recibe las alertas técnicas. |
 | `SMTP_PASS` | Para enviar correo | Contraseña de aplicación de la cuenta remitente (no la contraseña de inicio de sesión). |
-| `DESTINATARIOS` | Para enviar correo | Direcciones que reciben el reporte, separadas por coma. Se envía en copia oculta: ningún destinatario ve las direcciones de los demás. |
+| `DESTINATARIOS` | Para enviar correo | Direcciones que reciben el reporte, separadas por coma. Todas figuran en el encabezado *Para*: cada destinatario ve las direcciones de los demás. |
 | `SNIES_HEADLESS` | No | Con el valor `0`, la descarga muestra la ventana de Chrome. Por defecto el navegador no muestra ventana. |
 
 En GitHub Actions, las tres primeras variables se configuran como *secrets* del repositorio (`Settings → Secrets and variables → Actions`). En ejecuciones locales sin correo no es necesario definirlas.

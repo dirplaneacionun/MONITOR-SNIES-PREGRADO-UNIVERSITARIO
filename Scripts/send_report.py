@@ -651,7 +651,7 @@ def _registrar_rechazados(destinatarios: list[str], rechazados) -> int:
 
 
 def enviar_reporte(resultados: dict, fecha: date) -> None:
-    """Construye y envía el reporte semanal a DESTINATARIOS, en copia oculta y sin adjuntos."""
+    """Construye y envía el reporte semanal a DESTINATARIOS, visibles entre sí y sin adjuntos."""
     remitente = os.environ["SMTP_USER"]
     clave = os.environ["SMTP_PASS"]
     destinatarios = [d.strip() for d in os.environ["DESTINATARIOS"].split(",") if d.strip()]
@@ -659,8 +659,8 @@ def enviar_reporte(resultados: dict, fecha: date) -> None:
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"MONITOR SNIES PREGRADO · UNIVERSITARIO · Reporte del {fecha.strftime('%d/%m/%Y')}"
     msg["From"] = remitente
-    # Los destinatarios reciben el mensaje en copia oculta: solo figuran en el sobre SMTP (_enviar), no en los encabezados
-    msg["To"] = remitente
+    # Los destinatarios figuran en el encabezado Para: cada uno ve las direcciones de los demás
+    msg["To"] = ", ".join(destinatarios)
     # Alternativas en orden de preferencia creciente: texto plano y luego HTML (el cliente muestra la última que admite)
     msg.attach(MIMEText(construir_texto(resultados, fecha), "plain", "utf-8"))
     # El HTML y el logotipo incrustado van en un multipart/related, que es la alternativa preferida
