@@ -20133,7 +20133,7 @@
     "origen": "HISTORICO",
     "detalle": null,
     "fecha": null,
-    "nombre": "dise¿o industrial",
+    "nombre": "diseno industrial",
     "nombres": {
       "dise¿o industrial": {
         "division": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
@@ -680350,13 +680350,111 @@
     "fecha": "2026-12-01",
     "nombre": "ingenieria en ciencia de datos"
   },
+  "119700": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "desarrollo territorial y construccion de paz",
+    "fecha": "2026-12-08",
+    "nombre": "desarrollo territorial y construccion de paz"
+  },
+  "120028": {
+    "division": "OTRO",
+    "origen": "OVERRIDE",
+    "detalle": "medicina veterinaria",
+    "fecha": "2026-12-08",
+    "nombre": "medicina veterinaria"
+  },
+  "119222": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria agronomica",
+    "fecha": "2026-12-08",
+    "nombre": "ingenieria agronomica"
+  },
+  "119987": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria de sistemas",
+    "fecha": "2026-12-08",
+    "nombre": "ingenieria de sistemas"
+  },
+  "119696": {
+    "division": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
+    "origen": "OVERRIDE",
+    "detalle": "programa profesional en diseno digital publicitario articulado por ciclos propedeuticos con los programas tecnologia en produccion grafica y multimedia y tecnica profesional en animacion digital y comunicacion grafica",
+    "fecha": "2026-12-08",
+    "nombre": "programa profesional en diseno digital publicitario articulado por ciclos propedeuticos con los programas tecnologia en produccion grafica y multimedia y tecnica profesional en animacion digital y comunicacion grafica"
+  },
+  "119568": {
+    "division": "CIENCIAS BASICAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en ciencia de datos",
+    "fecha": "2026-12-08",
+    "nombre": "ingenieria en ciencia de datos"
+  },
+  "120012": {
+    "division": "CIENCIAS DE LA SALUD",
+    "origen": "OVERRIDE",
+    "detalle": "administracion en seguridad y salud en el trabajo",
+    "fecha": "2026-12-08",
+    "nombre": "administracion en seguridad y salud en el trabajo"
+  },
+  "120011": {
+    "division": "ESCUELA DE NEGOCIOS",
+    "origen": "OVERRIDE",
+    "detalle": "administracion de empresas",
+    "fecha": "2026-12-08",
+    "nombre": "administracion de empresas"
+  },
+  "119974": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria ambiental",
+    "fecha": "2026-12-08",
+    "nombre": "ingenieria ambiental"
+  },
+  "119973": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria ambiental",
+    "fecha": "2026-12-08",
+    "nombre": "ingenieria ambiental"
+  },
+  "119979": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-08",
+    "nombre": "derecho"
+  },
+  "119980": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-08",
+    "nombre": "derecho"
+  },
+  "120024": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-08",
+    "nombre": "derecho"
+  },
+  "120023": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-08",
+    "nombre": "derecho"
+  },
   "_meta": {
-    "count": 32198,
+    "count": 32212,
     "formato": 4,
     "registro_nombres": true,
     "origenes": {
       "PROGRAMAS_UN": 357,
-      "OVERRIDE": 12792,
+      "OVERRIDE": 12806,
       "HISTORICO": 19049
     },
     "diccionario": "c5d2e25a197f"

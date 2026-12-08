@@ -1,0 +1,87 @@
+2026-12-08 13:31:39 [INFO] Iniciando pipeline (1 archivo(s)): Programas.xlsx
+2026-12-08 13:31:39 [DEBUG] Pesos: Capa 1 0.50 | Capa 2 0.25 | Capa 3 0.25 | UMBRAL_MEDIA 0.35
+2026-12-08 13:31:39 [DEBUG] Catalogo de divisiones: 9 divisiones + OTRO
+2026-12-08 13:31:39 [INFO] Validacion de referencias: OK
+2026-12-08 13:31:39 [INFO] Validacion de diccionarios: OK
+2026-12-08 13:31:39 [INFO] Diccionario: huella c5d2e25a197f (4,967 overrides, 6,526 reglas NBC, 56 NBC, 105 CINE, 241 keywords)
+2026-12-08 13:31:39 [DEBUG] ProgramasUN.xlsx cargado: 357 programas
+2026-12-08 13:31:39 [DEBUG] Diccionario SNIES->Division: 357 entradas
+2026-12-08 13:31:39 [DEBUG] Nombre map inicial: 259 nombres desde ProgramasUN.xlsx + 4923 desde NOMBRE_DIVISION_OVERRIDE
+2026-12-08 13:31:40 [INFO] Retroalimentacion: 32,198 entradas previas
+2026-12-08 13:31:40 [DEBUG] SNIES map total tras retroalimentacion: 32,198 entradas
+
+────────────────────────────────────────────────────────────
+2026-12-08 13:31:40 [INFO] [1/1] Procesando: Programas.xlsx
+2026-12-08 13:31:40 [INFO]   Cargando Excel...
+2026-12-08 13:31:40 [INFO]   Cargado: 5,558 filas
+2026-12-08 13:31:41 [DEBUG]   Capa 2 para programas sin SNIES conocido: +524 nombres verificados
+2026-12-08 13:31:41 [DEBUG]   Pre-normalizando columnas...
+2026-12-08 13:31:41 [DEBUG]   Pre-normalizacion completada en 0.0s
+2026-12-08 13:31:41 [DEBUG]   5,558 registros -> 5,558 combinaciones unicas (100.0%). Clasificando...
+2026-12-08 13:31:41 [DEBUG]   Clasificacion completada: 5,558 registros en 0.6s
+2026-12-08 13:31:41 [DEBUG]   Refinamiento: 2 BAJA, 52 MEDIA
+2026-12-08 13:31:41 [DEBUG]     Consenso: 127 grupos con dominancia >= 90%
+2026-12-08 13:31:41 [DEBUG]     Keywords profundo: 1 registros a evaluar
+2026-12-08 13:31:41 [DEBUG]     Keywords: substring completado (241 keywords)
+2026-12-08 13:31:41 [DEBUG]     Capa 3 sin SNIES conocido: 2 registros BAJA (1 cambian de division)
+2026-12-08 13:31:41 [INFO]   Refinamiento completado: 1 mejorados (1 consenso, 0 keywords; BAJA: 2 -> 1, MEDIA: 52 -> 52)
+2026-12-08 13:31:41 [INFO]   Override por nombre: 2,761 registros coinciden (315 de 4,967 nombres; 35 por nombre con caracteres danados, truncado o con otro orden de palabras equivalente a un override); 1 cambian de division
+2026-12-08 13:31:41 [DEBUG]   Division fija por SNIES (ProgramasUN.xlsx): 29 registros (29 SNIES); 0 cambian de division
+2026-12-08 13:31:41 [INFO]   La clasificacion final cambia la division guardada de 14 SNIES: se reclasifica con ella para que el resultado quede definitivo
+2026-12-08 13:31:43 [INFO]   Reclasificacion completada en 1.4s
+2026-12-08 13:31:43 [INFO]   Resumen: 5,558 registros
+2026-12-08 13:31:43 [INFO]   Origen de la division:
+2026-12-08 13:31:43 [INFO]     Fija por ProgramasUN                                                29  (  0.5%)
+2026-12-08 13:31:43 [INFO]     Fija por Programas.xlsx (mismo SNIES)                                0  (  0.0%)
+2026-12-08 13:31:43 [INFO]     Override por nombre                                              2,753  ( 49.5%)
+2026-12-08 13:31:43 [INFO]     Votacion con SNIES conocido (retroalimentacion)                  2,736  ( 49.2%)  [ALTA 2,736, MEDIA 0, BAJA 0]
+2026-12-08 13:31:43 [INFO]     Votacion sin SNIES conocido (nombre + NBC/CINE)                     40  (  0.7%)  [ALTA 1, MEDIA 39, BAJA 0]
+2026-12-08 13:31:43 [INFO]     Nombre registrado en la retroalimentacion (division fija)            0  (  0.0%)
+2026-12-08 13:31:43 [INFO]     Nombre nuevo de un SNIES registrado (votacion sin Capa 1)            0  (  0.0%)
+2026-12-08 13:31:43 [INFO]   Requieren revision                                                     0  (  0.0%)
+2026-12-08 13:31:43 [INFO] Distribucion por division:
+2026-12-08 13:31:43 [INFO]   INGENIERIAS                                                1,429 ( 25.7%)
+2026-12-08 13:31:43 [INFO]   ESCUELA DE NEGOCIOS                                        1,325 ( 23.8%)
+2026-12-08 13:31:43 [INFO]   HUMANIDADES, ARTES Y CIENCIAS SOCIALES                       816 ( 14.7%)
+2026-12-08 13:31:43 [INFO]   CIENCIAS DE LA SALUD                                         492 (  8.9%)
+2026-12-08 13:31:43 [INFO]   DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES       361 (  6.5%)
+2026-12-08 13:31:43 [INFO]   CIENCIAS BASICAS                                             350 (  6.3%)
+2026-12-08 13:31:43 [INFO]   INSTITUTO DE EDUCACION                                       271 (  4.9%)
+2026-12-08 13:31:43 [INFO]   ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO                  270 (  4.9%)
+2026-12-08 13:31:43 [INFO]   INSTITUTO DE IDIOMAS                                         124 (  2.2%)
+2026-12-08 13:31:43 [INFO]   OTRO                                                         120 (  2.2%)
+2026-12-08 13:31:43 [INFO]   Sin salida anterior para comparar (primera ejecucion de este archivo)
+2026-12-08 13:31:43 [INFO]   Guardando Excel (5,558 filas, puede tardar)...
+2026-12-08 13:31:47 [INFO]   Integridad verificada: valores y tipos originales intactos (1.7s)
+2026-12-08 13:31:47 [INFO] Guardado con formato: /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Salidas/Programas.xlsx
+2026-12-08 13:31:47 [INFO]   Revision: 0 programas (0 registros) -> /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision/Revision Programas.xlsx
+2026-12-08 13:31:47 [DEBUG] Procesado en 6.8s
+2026-12-08 13:31:47 [INFO] ✔ Programas.xlsx: 5,558 registros · 0 programas por revisar · sin salida anterior comparable · integridad verificada · 6.8s
+2026-12-08 13:31:47 [DEBUG]   SNIES map enriquecido con Programas.xlsx: +54 nuevos (40 solo por votacion), 0 actualizados por su clasificacion final (total: 32,252)
+2026-12-08 13:31:47 [DEBUG]   Nombre map enriquecido: +531 nombres (total: 5713 nombres)
+2026-12-08 13:31:47 [INFO] Division por SNIES verificada en 5,558 SNIES: un mismo nombre tiene una sola division en todos los archivos
+2026-12-08 13:31:47 [INFO] Nombres equivalentes por orden de palabras verificados: 39 grupos con una sola division
+2026-12-08 13:31:47 [DEBUG]   Copia de seguridad: /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Retroalimentacion/retroalimentacion_20261208_133147.json.bak
+2026-12-08 13:31:47 [INFO] Retroalimentacion guardada: 32,212 entradas totales (+14 nuevas)
+2026-12-08 13:31:47 [INFO]   Procedencia: HISTORICO 19,049, OVERRIDE 12,806, PROGRAMAS_UN 357
+2026-12-08 13:31:47 [INFO]   40 programa(s) de Programas.xlsx clasificados solo por votacion (sin SNIES verificado) no se guardan: se reevaluan en cada ejecucion hasta que un override los fije
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Archivo                                           Registros      UN  PROGR.  OVERR.   SNIES   NUEVO  REGIS.  N.NOMB  REVISAR  Tiempo
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Programas.xlsx                                        5,558    0.5%    0.0%   49.5%   49.2%    0.7%    0.0%    0.0%        0    6.8s
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Origen de la division (% de registros; prioridad: UN > PROGR. > OVERR. > votacion, salvo en los parquets los nombres antiguos del programa (con override propio, REGIS. o N.NOMB), que conservan su division):
+    UN      fija por ProgramasUN
+    PROGR.  fija por la clasificacion final de Programas.xlsx para el mismo SNIES (solo parquets)
+    OVERR.  override por nombre (NOMBRE_DIVISION_OVERRIDE; exacto, con caracteres danados o truncado equivalente)
+    SNIES   votacion con SNIES conocido (retroalimentacion.json)
+    NUEVO   votacion sin SNIES conocido: nombre parecido + NBC/CINE (programas nuevos)
+    REGIS.  nombre ya registrado en la retroalimentacion: conserva su division (solo parquets)
+    N.NOMB  nombre nuevo de un SNIES registrado (programa renombrado): votacion sin la Capa 1
+  REVISAR = registros con REQUIERE_REVISION=VERDADERO
+2026-12-08 13:31:47 [INFO] Listas de revision (1 archivo(s), 0 programas por revisar) en: /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision
+
+2026-12-08 13:31:47 [INFO] Archivos de salida en: /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Salidas
+2026-12-08 13:31:47 [INFO] Log de la ejecucion: /home/runner/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Logs/pipeline_2026-12-08_13-31-39.log
+2026-12-08 13:31:47 [INFO] COMPLETADO en 8.6s: 1/1 archivos OK
