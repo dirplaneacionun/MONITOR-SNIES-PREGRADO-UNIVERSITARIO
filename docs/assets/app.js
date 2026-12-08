@@ -469,11 +469,23 @@
    * FECHA, MES y AÑO admiten selección múltiple (no contigua: p. ej. enero y marzo sin febrero); RANGO toma todas
    * las ejecuciones entre dos fechas. Solo hay un tipo de selección vigente; al elegir con otro tipo, reemplaza a la anterior.
    */
+  /**
+   * Ejecuciones sin registros del apartado, desde la primera que los tiene. Elegirlas es válido (el resultado es cero);
+   * las anteriores no tienen información y no se pueden elegir.
+   */
+  function ejecucionesSinRegistros(fechas, fechasActivos, fuentes) {
+    const con = new Set(fechasActivos);
+    fuentes.forEach((f) => f.forEach((r) => { if (r.FECHA_DE_OBTENCION) con.add(r.FECHA_DE_OBTENCION); }));
+    const primera = [...con].sort()[0];
+    return new Set(primera ? fechas.filter((f) => f >= primera && !con.has(f)) : []);
+  }
+
   class SelectorFechas extends Desplegable {
     constructor(fechas, fechasActivos, filtros) {
       super();
       this.fechas = fechas; this.fechasSet = new Set(fechas); this.filtros = filtros;
       this.fechasActivos = fechasActivos; this.cum = null; this.disp = null; this.fechasDisp = fechas; this._dispSet = null;
+      this.sinRegistros = ejecucionesSinRegistros(fechas, fechasActivos, filtros.fuentes);
       this.modo = "fecha"; this.tipoSel = null;   // tipoSel: null (todas), fecha, rango, mes o anio
       this.vals = new Set(); this.desde = null; this.hasta = null;
       const el = (this.el = document.createElement("div"));
@@ -526,9 +538,14 @@
       this.cambiarModo(this.modo);   // reconstruye el calendario o la rejilla con las fechas disponibles
     }
     dispSet() { return this._dispSet || (this._dispSet = new Set(this.fechasDisp)); }
-    /** Si ninguna fecha de la selección está disponible (p. ej., por una dirección incompatible), vuelve a todas las fechas. */
+    /**
+     * Si ninguna fecha de la selección está disponible (p. ej., por una dirección incompatible), vuelve a todas las fechas.
+     * Una selección formada solo por ejecuciones sin registros se conserva: su resultado es cero.
+     */
     sanear() {
       if (!this.activo || !this.disp || !this.disp.size) return false;
+      const elegidas = this.enRango(this.fechas);
+      if (elegidas.length && elegidas.every((f) => this.sinRegistros.has(f))) return false;
       const hay = (pref) => this.fechasDisp.some((f) => f.startsWith(pref));
       const ok = this.tipoSel === "fecha" ? [...this.vals].some((f) => this.dispSet().has(f))
         : this.tipoSel === "rango" ? this.fechasDisp.some((f) => f >= this.desde && f <= this.hasta)
@@ -555,9 +572,11 @@
         const cont = document.createElement("div");
         this.cuerpo.appendChild(cont);
         const actual = this.tipoSel === modo ? (modo === "rango" ? [this.desde, this.hasta] : [...this.vals]) : null;
+        // Una ejecución sin registros ya elegida (p. ej., desde un enlace) se muestra marcada y se puede quitar
+        const habilitadas = [...new Set([...this.fechasDisp, ...(actual || []).filter((f) => this.sinRegistros.has(f))])].sort();
         const opciones = {
           inline: true, mode: modo === "rango" ? "range" : "multiple", locale: "es", dateFormat: "Y-m-d", conjunction: ", ",
-          minDate: this.fechasDisp[0], maxDate: this.fechasDisp[this.fechasDisp.length - 1], defaultDate: actual,
+          minDate: habilitadas[0], maxDate: habilitadas[habilitadas.length - 1], defaultDate: actual,
           onChange: (sel) => {
             if (modo === "fecha") this.definir("fecha", sel.map(isoDe));
             else if (sel.length === 2) this.definirRango(isoDe(sel[0]), isoDe(sel[1]));
@@ -566,8 +585,8 @@
         // FECHA: solo días con ejecución. RANGO: cualquier día entre la primera y la última ejecución; flatpickr no permite
         // un rango que incluya días deshabilitados, por lo que los días con ejecución solo se resaltan.
         // Sin fechas disponibles, `enable: []` dejaría todos los días habilitados: se deshabilitan todos.
-        if (!this.fechasDisp.length) opciones.disable = [() => true];
-        else if (modo === "fecha") opciones.enable = this.fechasDisp;
+        if (!habilitadas.length) opciones.disable = [() => true];
+        else if (modo === "fecha") opciones.enable = habilitadas;
         else opciones.onDayCreate = (_a, _b, _c, dia) => { if (this.dispSet().has(isoDe(dia.dateObj))) dia.classList.add("con-ejecucion"); };
         this.fp = flatpickr(cont, opciones);
         this.cuerpo.classList.add("fs-con-calendario"); this.cuerpo.classList.toggle("fs-calendario-rango", modo === "rango");

@@ -253,7 +253,7 @@ En el filtro de programas, los códigos SNIES que comparten el mismo nombre form
 
 Las opciones de cada filtro se recalculan tras cada cambio: solo se ofrecen los valores que existen en algún registro que cumpla todos los demás filtros. Por ejemplo, al elegir el sector *OFICIAL*, el filtro de departamentos solo muestra los departamentos con programas oficiales, y el de fechas solo habilita las fechas con registros. Así nunca se ofrecen combinaciones sin resultados.
 
-Si una selección previa deja de ser compatible con los demás filtros (por ejemplo, al abrir un enlace guardado), el filtro se restablece a *TODOS*.
+Si una selección previa deja de ser compatible con los demás filtros (por ejemplo, al abrir un enlace guardado), el filtro se restablece a *TODOS*. Una ejecución sin registros en el apartado (por ejemplo, sin programas nuevos) no se restablece: la fecha elegida se conserva y el apartado muestra cero, igual que la tarjeta de Inicio.
 
 ### 4.6 Selector de fechas
 
@@ -555,7 +555,7 @@ El orquestador `Scripts/run_snies.py` ejecuta las siguientes etapas:
 
 | # | Etapa | Descripción |
 |---|---|---|
-| 1 | **Descarga** | Abre el portal del SNIES con Chrome (Selenium), aplica los filtros *Activo*, *Activo (programa)*, *Pregrado* y *Universitario*, solicita la descarga y espera hasta 120 segundos el archivo `Programas.xlsx`. |
+| 1 | **Descarga** | Abre el portal del SNIES (<https://hecaa.mineducacion.gov.co/consultaspublicas/programas>) con Chrome (Selenium), aplica los filtros *Activo*, *Activo (programa)*, *Pregrado* y *Universitario*, solicita la descarga y espera hasta 120 segundos el archivo `Programas.xlsx`. |
 | 2 | **Normalización** | Ejecuta [ETL-PROGRAMAS-SNIES](https://github.com/dirplaneacionun/ETL-PROGRAMAS-SNIES): normaliza encabezados y valores, valida el esquema, excluye filas con código SNIES inválido o repetido y tipifica fechas y números. Resultado: `Salidas/Programas.xlsx`. |
 | 3 | **Clasificación** | Ejecuta [CLASIFICAR-DIVISIONES-UNINORTE-SNIES](https://github.com/dirplaneacionun/CLASIFICAR-DIVISIONES-UNINORTE-SNIES), que agrega `DIVISION_UNINORTE` y `PUNTAJE_TOTAL`. Registra además el tamaño de la retroalimentación. |
 | 4 | **Validación** | Verifica columnas, número de filas, códigos únicos, filtros del portal, categorías conocidas por el Dashboard y continuidad con la ejecución anterior. |
