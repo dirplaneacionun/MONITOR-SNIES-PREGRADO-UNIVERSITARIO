@@ -165,7 +165,7 @@ def cargar_referencias(fuentes_dir, logger):
     path = find_file_insensitive(fuentes_dir, PROGRAMAS_UN_FILE)
     if not path:
         raise FileNotFoundError(f"{PROGRAMAS_UN_FILE} no encontrado en la carpeta Fuentes.")
-    df = pd.read_excel(path)
+    df = pd.read_excel(path, engine="openpyxl")
     logger.debug(f"{PROGRAMAS_UN_FILE} cargado: {len(df)} programas")
 
     col_snies = COLUMNAS_PROGRAMAS_UN["snies"]
@@ -2085,7 +2085,7 @@ def comparar_con_salida_anterior(df, col_map, salida_path, logger):
         if salida_path.lower().endswith(".parquet"):
             previa = pq.read_table(salida_path, columns=[c for c in pq.read_schema(salida_path).names if c in deseadas]).to_pandas()
         else:
-            previa = pd.read_excel(salida_path, usecols=lambda c: c in deseadas, dtype=object, keep_default_na=False)
+            previa = pd.read_excel(salida_path, engine="openpyxl", usecols=lambda c: c in deseadas, dtype=object, keep_default_na=False)
         if "DIVISION_UNINORTE" not in previa.columns:
             logger.info("  La salida anterior no es comparable: no tiene la columna DIVISION_UNINORTE", extra=VISIBLE)
             return None
