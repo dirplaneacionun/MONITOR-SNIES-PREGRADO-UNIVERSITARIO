@@ -8154,6 +8154,10 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en auditoria internacional y compliance": "ESCUELA DE NEGOCIOS",
     # --- Prácticas corporales → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
     "especializacion en practicas corporales expandidas": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
+    # --- Analítica de datos para contabilidad y auditoría → INGENIERIAS ---
+    "maestria en analitica de datos para contabilidad y auditoria": "INGENIERIAS",
+    # --- Comunicación y periodismo con inteligencia artificial (antes «periodismo digital») → HUMANIDADES, ARTES Y CIENCIAS SOCIALES ---
+    "especializacion en comunicacion y periodismo con inteligencia artificial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
 
     # --- Gestión de recursos aeroespaciales → INGENIERIAS ---
     "tecnologia en gestion de recursos aeroespaciales": "INGENIERIAS",
