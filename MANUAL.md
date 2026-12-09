@@ -817,6 +817,7 @@ Las generan [CLASIFICAR-DIVISIONES-UNINORTE-SNIES](https://github.com/dirplaneac
 3. Para aplicar las reglas al histórico y a las novedades existentes, ejecutar el flujo **Reclasificar divisiones** (`Actions → Reclasificar divisiones → Run workflow`):
    - Con la casilla *Publicar los cambios* desmarcada, solo simula y muestra en la página de la ejecución cuántos registros cambiarían de división y las transiciones principales.
    - Con la casilla marcada, reescribe únicamente los archivos con cambios, regenera los datos del Dashboard y publica. No envía correo.
+   - La lista `Revision/Revision Catalogo Historico.xlsx` (programas del histórico que aún requieren revisión) se actualiza cada vez que el flujo publica, aunque ninguna división cambie, y solo si su contenido cambió. Un programa con override sale de la lista en la primera reclasificación publicada posterior al override. La simulación no la escribe y el flujo semanal tampoco la regenera (este solo actualiza `Revision Programas.xlsx`, la lista de la ejecución).
 
 Equivalente local: `python Scripts/reclasificar.py --simular` y `python Scripts/reclasificar.py`.
 

@@ -1696,7 +1696,7 @@ class TestReclasificacion(unittest.TestCase):
         run_snies._escribir_parquet(pd.DataFrame(filas[:1]).assign(**{F: pd.Timestamp("2026-11-10"), "TIPO_NOVEDAD": "NUEVO"}),
                                     base / "Nuevos.parquet")
 
-        def clasificar(catalogo, registros):
+        def clasificar(catalogo, registros, simular=False):
             # Clasificador simulado: el programa 1 (antes INGENIERIAS) pasa a CIENCIAS BASICAS; el 2 conserva su división
             self.catalogo = catalogo
             division = catalogo[S].map({1: "CIENCIAS BASICAS", 2: "ESCUELA DE NEGOCIOS"}).values
@@ -1704,6 +1704,23 @@ class TestReclasificacion(unittest.TestCase):
         parches.append(mock.patch.object(reclasificar, "clasificar_catalogo", clasificar))
         parches[-1].start()
         return parches
+
+    def test_lista_de_revision_del_catalogo_se_guarda_solo_si_cambia_y_no_en_simulacion(self):
+        def lista(ruta, *snies):
+            pd.DataFrame({"CODIGO_SNIES_DEL_PROGRAMA": list(snies), "CONFIANZA": ["BAJA"] * len(snies)}).to_excel(ruta, index=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            origen, destino = Path(tmp) / "nueva.xlsx", Path(tmp) / "Revision Catalogo Historico.xlsx"
+            lista(origen, 1)
+            self.assertFalse(reclasificar.guardar_lista_revision(origen, destino, simular=True))   # simulación: no escribe
+            self.assertFalse(destino.exists())
+            self.assertTrue(reclasificar.guardar_lista_revision(origen, destino))                  # no existía: se guarda
+            guardado = destino.read_bytes()
+            lista(origen, 1)   # mismo contenido, otro Excel: no se vuelve a guardar
+            self.assertFalse(reclasificar.guardar_lista_revision(origen, destino))
+            self.assertEqual(destino.read_bytes(), guardado)
+            lista(origen)      # un override resolvió el programa: la lista vacía reemplaza a la anterior
+            self.assertTrue(reclasificar.guardar_lista_revision(origen, destino))
+            self.assertEqual(len(pd.read_excel(destino)), 0)
 
     def test_catalogo_toma_el_registro_mas_reciente_leyendo_por_partes(self):
         # Misma clave en dos años y en una novedad de la misma fecha: gana la fecha mayor y, a igual fecha, la fuente

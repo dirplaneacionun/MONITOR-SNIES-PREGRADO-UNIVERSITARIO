@@ -12,6 +12,10 @@ alimentan el Dashboard:
 Solo se reescriben los archivos en los que cambia alguna clasificación, para que el repositorio
 no almacene de nuevo archivos sin cambios.
 
+La lista de programas por revisar del catálogo (CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision/Revision Catalogo
+Historico.xlsx) se actualiza en cada ejecución que escribe, aunque ninguna división cambie, y solo si su contenido
+cambió. La simulación no la escribe.
+
 Método: se arma un catálogo con las combinaciones únicas de (código SNIES, nombre, NBC,
 CINE detallado) de los cuatro archivos y se clasifica una sola vez con el clasificador,
 ejecutado en una copia temporal: la retroalimentación real del clasificador no cambia.
@@ -86,9 +90,31 @@ def armar_catalogo(fuentes) -> tuple[pd.DataFrame, int]:
     return catalogo[list(columnas) + ["_K"]], total
 
 
-def clasificar_catalogo(catalogo: pd.DataFrame, registros: int) -> pd.DataFrame:
+def guardar_lista_revision(origen: Path, destino: Path, simular: bool = False) -> bool:
     """
-    Clasifica el catálogo (ver armar_catalogo) con CLASIFICAR-DIVISIONES-UNINORTE-SNIES en una copia temporal.
+    Guarda la lista de revisión del catálogo en `destino` solo si su contenido cambió (el Excel cambia de bytes en cada
+    generación, y así un repositorio sin cambios reales no recibe una versión nueva). Con `simular` no escribe.
+    Retorna True si escribió el archivo.
+    """
+    if simular:
+        log.info("  Lista de revisión del catálogo (simulación: no se escribe)")
+        return False
+    if destino.exists():
+        try:
+            if pd.read_excel(origen, engine="calamine").equals(pd.read_excel(destino, engine="calamine")):
+                log.info(f"  Lista de revisión del catálogo sin cambios: {_ruta(destino)}")
+                return False
+        except Exception:   # archivo ilegible: se reemplaza por la lista nueva
+            pass
+    shutil.copy2(origen, destino)
+    log.info(f"  Lista de revisión del catálogo actualizada: {_ruta(destino)}")
+    return True
+
+
+def clasificar_catalogo(catalogo: pd.DataFrame, registros: int, simular: bool = False) -> pd.DataFrame:
+    """
+    Clasifica el catálogo (ver armar_catalogo) con CLASIFICAR-DIVISIONES-UNINORTE-SNIES en una copia temporal y
+    guarda su lista de programas por revisar (guardar_lista_revision).
     Retorna un DataFrame indexado por la clave con DIVISION_UNINORTE y PUNTAJE_TOTAL.
     """
     log.info(f"  Catálogo: {len(catalogo):,} combinaciones únicas de {registros:,} registros "
@@ -113,9 +139,7 @@ def clasificar_catalogo(catalogo: pd.DataFrame, registros: int) -> pd.DataFrame:
         # Lista de programas por revisar del catálogo, junto a la del flujo semanal
         revision = sandbox / "Revision" / "Revision Programas.xlsx"
         if revision.exists():
-            destino = MAP_DIR / "Revision" / "Revision Catalogo Historico.xlsx"
-            shutil.copy2(revision, destino)
-            log.info(f"  Lista de revisión del catálogo: {_ruta(destino)}")
+            guardar_lista_revision(revision, MAP_DIR / "Revision" / "Revision Catalogo Historico.xlsx", simular)
 
     if len(salida) != len(catalogo):
         raise EtapaError("CLASIFICACION", f"El clasificador devolvió {len(salida)} filas de {len(catalogo)}.")
@@ -207,7 +231,7 @@ def reclasificar(simular: bool = False) -> dict[Path, dict]:
     log.info(f"  {len(unidades)} archivo(s) revisados: {registros:,} registros")
 
     _seccion("2. CLASIFICACION DEL CATALOGO")
-    mapa = clasificar_catalogo(catalogo, registros)
+    mapa = clasificar_catalogo(catalogo, registros, simular)
 
     _seccion("3. SIMULACION" if simular else "3. ACTUALIZACION")
     sin_cambios = 0
