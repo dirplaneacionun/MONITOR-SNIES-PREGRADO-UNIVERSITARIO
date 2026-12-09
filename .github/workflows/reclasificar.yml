@@ -79,9 +79,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # Sin divisiones distintas no se publica nada (ni siquiera el log).
-          if git diff --quiet -- Historico Novedades; then
-            echo "Ninguna división cambió: no hay nada que publicar."
+          # Sin divisiones distintas ni cambios en la lista de revisión del catálogo no se publica nada (ni siquiera el log).
+          if git diff --quiet -- Historico Novedades "Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision"; then
+            echo "Ninguna división ni la lista de revisión cambiaron: no hay nada que publicar."
             exit 0
           fi
 
