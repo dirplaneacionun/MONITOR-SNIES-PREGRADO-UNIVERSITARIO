@@ -80,7 +80,7 @@ def validar_division_no_existe(filepath, logger):
         pf = pq.ParquetFile(filepath)
         columnas = [pf.schema[i].name for i in range(len(pf.schema))]
     else:
-        df = pd.read_excel(filepath, nrows=0)
+        df = pd.read_excel(filepath, engine="openpyxl", nrows=0)
         columnas = list(df.columns)
 
     if "DIVISION_UNINORTE" in columnas:
@@ -99,7 +99,7 @@ def validar_referencias(fuentes_dir, logger):
         logger.error(f"No se encontro {PROGRAMAS_UN_FILE} en la carpeta Fuentes.")
         return False
 
-    df = pd.read_excel(programas_un_path)
+    df = pd.read_excel(programas_un_path, engine="openpyxl")
     # Mismas columnas que usa cargar_referencias (fuente única: config.COLUMNAS_PROGRAMAS_UN)
     cols_requeridas = list(COLUMNAS_PROGRAMAS_UN.values())
     faltantes = [c for c in cols_requeridas if c not in df.columns]
@@ -501,7 +501,7 @@ def validar_columnas_clasificacion(filepath, es_parquet, logger):
         pf = pq.ParquetFile(filepath)
         columnas_archivo = {pf.schema[i].name for i in range(len(pf.schema))}
     else:
-        df = pd.read_excel(filepath, nrows=0)
+        df = pd.read_excel(filepath, engine="openpyxl", nrows=0)
         columnas_archivo = set(df.columns)
 
     disponibilidad = {clave: col is not None and col in columnas_archivo for clave, col in col_map.items()}

@@ -147,7 +147,7 @@ def _clasificar_archivo(nombre, path, col_map, disponibilidad, snies_map, nombre
         logger.info("  Cargando Excel...")
         # Cada celda tal como viene (texto sigue siendo texto: sin inferir números ni convertir "NA" en vacío);
         # si no, p. ej. un código guardado como texto '110146580001100111100' saldría como 1.1014658000110012e+20
-        df = pd.read_excel(path, dtype=object, keep_default_na=False)
+        df = pd.read_excel(path, engine="openpyxl", dtype=object, keep_default_na=False)
         logger.info(f"  Cargado: {len(df):,} filas")
         # Programas sin SNIES conocido: también votan por nombre los programas ya verificados del mismo archivo
         refs_sin_snies = nombres_verificados(df, col_map, snies_map, nombre_map)

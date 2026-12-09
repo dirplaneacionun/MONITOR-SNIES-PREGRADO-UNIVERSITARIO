@@ -877,7 +877,7 @@ class TestCorreo(unittest.TestCase):
                 from PIL import Image
                 a, b = Image.open(original).convert("RGBA"), Image.open(copia).convert("RGBA")
                 recorte = a.crop(a.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
-                self.assertEqual(list(recorte.getdata()), list(b.getdata()), f"{copia.name} difiere del original")
+                self.assertTrue(recorte.size == b.size and recorte.tobytes() == b.tobytes(), f"{copia.name} difiere del original")
         favicon = raiz / "Recursos Uninorte" / "FAVICON-UN.ico"
         if favicon.exists():
             self.assertEqual((raiz / "docs" / "assets" / "img" / "favicon-uninorte.ico").read_bytes(), favicon.read_bytes())
@@ -1720,7 +1720,7 @@ class TestReclasificacion(unittest.TestCase):
             self.assertEqual(destino.read_bytes(), guardado)
             lista(origen)      # un override resolvió el programa: la lista vacía reemplaza a la anterior
             self.assertTrue(reclasificar.guardar_lista_revision(origen, destino))
-            self.assertEqual(len(pd.read_excel(destino)), 0)
+            self.assertEqual(len(pd.read_excel(destino, engine="openpyxl")), 0)
 
     def test_catalogo_toma_el_registro_mas_reciente_leyendo_por_partes(self):
         # Misma clave en dos años y en una novedad de la misma fecha: gana la fecha mayor y, a igual fecha, la fuente
