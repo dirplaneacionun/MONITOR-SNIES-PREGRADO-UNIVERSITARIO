@@ -1,0 +1,127 @@
+2026-12-09 11:56:36 [INFO] RECLASIFICACION DE DIVISIONES UNINORTE
+2026-12-09 11:56:36 [INFO] Log: Logs/reclasificacion_2026-12-09_11-56-36.log
+2026-12-09 11:56:36 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:56:36 [INFO] 1. CATALOGO (lectura de un archivo a la vez)
+2026-12-09 11:56:36 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:56:37 [INFO]   6 archivo(s) revisados: 365,403 registros
+2026-12-09 11:56:37 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:56:37 [INFO] 2. CLASIFICACION DEL CATALOGO
+2026-12-09 11:56:37 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:56:37 [INFO]   Catálogo: 6,951 combinaciones únicas de 365,403 registros (5,778 códigos SNIES)
+2026-12-09 11:56:58 [INFO]   Log de la herramienta: <TEMP>/snies_clasificacion_d15bsqxx/Logs/pipeline_2026-12-09_16-56-41.log
+2026-12-09 11:56:58 [INFO]   ┌─ inicio del log de CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES, copia temporal)
+2026-12-09 16:56:41 [INFO] Iniciando pipeline (1 archivo(s)): Programas.xlsx
+2026-12-09 16:56:41 [DEBUG] Pesos: Capa 1 0.50 | Capa 2 0.25 | Capa 3 0.25 | UMBRAL_MEDIA 0.35
+2026-12-09 16:56:41 [DEBUG] Catalogo de divisiones: 9 divisiones + OTRO
+2026-12-09 16:56:41 [INFO] Validacion de referencias: OK
+2026-12-09 16:56:42 [INFO] Validacion de diccionarios: OK
+2026-12-09 16:56:42 [INFO] Diccionario: huella d7262d651307 (4,969 overrides, 6,526 reglas NBC, 56 NBC, 105 CINE, 241 keywords)
+2026-12-09 16:56:42 [DEBUG] ProgramasUN.xlsx cargado: 357 programas
+2026-12-09 16:56:42 [DEBUG] Diccionario SNIES->Division: 357 entradas
+2026-12-09 16:56:42 [DEBUG] Nombre map inicial: 259 nombres desde ProgramasUN.xlsx + 4925 desde NOMBRE_DIVISION_OVERRIDE
+2026-12-09 16:56:43 [INFO] Retroalimentacion: 32,212 entradas previas
+2026-12-09 16:56:43 [DEBUG] SNIES map total tras retroalimentacion: 32,212 entradas
+
+────────────────────────────────────────────────────────────
+2026-12-09 16:56:43 [INFO] [1/1] Procesando: Programas.xlsx
+2026-12-09 16:56:43 [INFO]   Cargando Excel...
+2026-12-09 16:56:44 [INFO]   Cargado: 6,951 filas
+2026-12-09 16:56:44 [DEBUG]   Capa 2 para programas sin SNIES conocido: +572 nombres verificados
+2026-12-09 16:56:44 [DEBUG]   Pre-normalizando columnas...
+2026-12-09 16:56:44 [DEBUG]   Pre-normalizacion completada en 0.1s
+2026-12-09 16:56:44 [DEBUG]   6,951 registros -> 6,949 combinaciones unicas (100.0%). Clasificando...
+2026-12-09 16:56:45 [DEBUG]   Clasificacion completada: 6,951 registros en 1.0s
+2026-12-09 16:56:45 [DEBUG]   Refinamiento: 3 BAJA, 56 MEDIA
+2026-12-09 16:56:45 [DEBUG]     Consenso: 156 grupos con dominancia >= 90%
+2026-12-09 16:56:45 [DEBUG]     Keywords profundo: 1 registros a evaluar
+2026-12-09 16:56:45 [DEBUG]     Keywords: substring completado (241 keywords)
+2026-12-09 16:56:45 [DEBUG]     Capa 3 sin SNIES conocido: 1 registros BAJA (0 cambian de division)
+2026-12-09 16:56:45 [INFO]   Refinamiento completado: 2 mejorados (2 consenso, 0 keywords; BAJA: 3 -> 1, MEDIA: 56 -> 56)
+2026-12-09 16:56:45 [INFO]   Override por nombre: 3,424 registros coinciden (343 de 4,969 nombres; 51 por nombre con caracteres danados, truncado o con otro orden de palabras equivalente a un override); 2 cambian de division
+2026-12-09 16:56:45 [DEBUG]   Division fija por SNIES (ProgramasUN.xlsx): 31 registros (29 SNIES); 0 cambian de division
+2026-12-09 16:56:45 [DEBUG]   1 SNIES (Programas.xlsx) renombrados: cada nombre conserva su division: [53052]
+2026-12-09 16:56:45 [INFO]   Referencias dudosas en la retroalimentacion (renombrados u overrides eliminados): 28; 0 toman otra division (nombre nuevo clasificado o registrado), 0 a revision
+2026-12-09 16:56:46 [INFO]   La clasificacion final cambia la division guardada de 3 SNIES: se reclasifica con ella para que el resultado quede definitivo
+2026-12-09 16:56:48 [INFO]   Reclasificacion completada en 2.8s
+2026-12-09 16:56:48 [INFO]   Resumen: 6,951 registros
+2026-12-09 16:56:48 [INFO]   Origen de la division:
+2026-12-09 16:56:48 [INFO]     Fija por ProgramasUN                                                31  (  0.4%)
+2026-12-09 16:56:48 [INFO]     Fija por Programas.xlsx (mismo SNIES)                                0  (  0.0%)
+2026-12-09 16:56:48 [INFO]     Override por nombre                                              3,415  ( 49.1%)
+2026-12-09 16:56:48 [INFO]     Votacion con SNIES conocido (retroalimentacion)                  3,462  ( 49.8%)  [ALTA 3,451, MEDIA 11, BAJA 0]
+2026-12-09 16:56:48 [INFO]     Votacion sin SNIES conocido (nombre + NBC/CINE)                     43  (  0.6%)  [ALTA 1, MEDIA 42, BAJA 0]
+2026-12-09 16:56:48 [INFO]     Nombre registrado en la retroalimentacion (division fija)            0  (  0.0%)
+2026-12-09 16:56:48 [INFO]     Nombre nuevo de un SNIES registrado (votacion sin Capa 1)            0  (  0.0%)
+2026-12-09 16:56:48 [INFO]   Requieren revision                                                     0  (  0.0%)
+2026-12-09 16:56:48 [DEBUG]   Alertas inconsistencia: 12
+2026-12-09 16:56:48 [INFO] Distribucion por division:
+2026-12-09 16:56:48 [INFO]   INGENIERIAS                                                1,757 ( 25.3%)
+2026-12-09 16:56:48 [INFO]   ESCUELA DE NEGOCIOS                                        1,665 ( 24.0%)
+2026-12-09 16:56:48 [INFO]   HUMANIDADES, ARTES Y CIENCIAS SOCIALES                       988 ( 14.2%)
+2026-12-09 16:56:48 [INFO]   CIENCIAS DE LA SALUD                                         627 (  9.0%)
+2026-12-09 16:56:48 [INFO]   CIENCIAS BASICAS                                             441 (  6.3%)
+2026-12-09 16:56:48 [INFO]   DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES       433 (  6.2%)
+2026-12-09 16:56:48 [INFO]   ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO                  376 (  5.4%)
+2026-12-09 16:56:48 [INFO]   INSTITUTO DE EDUCACION                                       357 (  5.1%)
+2026-12-09 16:56:48 [INFO]   INSTITUTO DE IDIOMAS                                         163 (  2.3%)
+2026-12-09 16:56:48 [INFO]   OTRO                                                         144 (  2.1%)
+2026-12-09 16:56:48 [INFO]   Sin salida anterior para comparar (primera ejecucion de este archivo)
+2026-12-09 16:56:48 [INFO]   Guardando Excel (6,951 filas, puede tardar)...
+2026-12-09 16:56:57 [INFO]   Integridad verificada: valores y tipos originales intactos (3.8s)
+2026-12-09 16:56:57 [INFO] Guardado con formato: <TEMP>/snies_clasificacion_d15bsqxx/Salidas/Programas.xlsx
+2026-12-09 16:56:57 [INFO]   Revision: 0 programas (0 registros) -> <TEMP>/snies_clasificacion_d15bsqxx/Revision/Revision Programas.xlsx
+2026-12-09 16:56:57 [DEBUG] Procesado en 13.9s
+2026-12-09 16:56:57 [INFO] ✔ Programas.xlsx: 6,951 registros · 0 programas por revisar · sin salida anterior comparable · integridad verificada · 13.9s
+2026-12-09 16:56:57 [INFO]   SNIES map enriquecido con Programas.xlsx: +45 nuevos (43 solo por votacion), 1 actualizados por su clasificacion final (total: 32,257)
+2026-12-09 16:56:57 [DEBUG]   Nombre map enriquecido: +580 nombres (total: 5764 nombres)
+2026-12-09 16:56:57 [INFO] 1 SNIES renombrados con divisiones distintas por nombre (cada nombre con su decision; permitido; detalle en el log o con --verbose)
+2026-12-09 16:56:57 [DEBUG]   SNIES 53052: 'ingenieria matematica' -> INGENIERIAS; 'matematicas aplicadas' -> CIENCIAS BASICAS
+2026-12-09 16:56:57 [INFO] Division por SNIES verificada en 5,778 SNIES: un mismo nombre tiene una sola division en todos los archivos
+2026-12-09 16:56:57 [INFO] Nombres equivalentes por orden de palabras verificados: 44 grupos con una sola division
+2026-12-09 16:56:57 [DEBUG]   Copia de seguridad: <TEMP>/snies_clasificacion_d15bsqxx/Retroalimentacion/retroalimentacion_20261209_165657.json.bak
+2026-12-09 16:56:58 [INFO] Retroalimentacion guardada: 32,214 entradas totales (+2 nuevas, 1 actualizadas)
+2026-12-09 16:56:58 [INFO]   Procedencia: HISTORICO 19,047, OVERRIDE 12,810, PROGRAMAS_UN 357
+2026-12-09 16:56:58 [INFO]   43 programa(s) de Programas.xlsx clasificados solo por votacion (sin SNIES verificado) no se guardan: se reevaluan en cada ejecucion hasta que un override los fije
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Archivo                                           Registros      UN  PROGR.  OVERR.   SNIES   NUEVO  REGIS.  N.NOMB  REVISAR  Tiempo
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Programas.xlsx                                        6,951    0.4%    0.0%   49.1%   49.8%    0.6%    0.0%    0.0%        0   13.9s
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Origen de la division (% de registros; prioridad: UN > PROGR. > OVERR. > votacion, salvo en los parquets los nombres antiguos del programa (con override propio, REGIS. o N.NOMB), que conservan su division):
+    UN      fija por ProgramasUN
+    PROGR.  fija por la clasificacion final de Programas.xlsx para el mismo SNIES (solo parquets)
+    OVERR.  override por nombre (NOMBRE_DIVISION_OVERRIDE; exacto, con caracteres danados o truncado equivalente)
+    SNIES   votacion con SNIES conocido (retroalimentacion.json)
+    NUEVO   votacion sin SNIES conocido: nombre parecido + NBC/CINE (programas nuevos)
+    REGIS.  nombre ya registrado en la retroalimentacion: conserva su division (solo parquets)
+    N.NOMB  nombre nuevo de un SNIES registrado (programa renombrado): votacion sin la Capa 1
+  REVISAR = registros con REQUIERE_REVISION=VERDADERO
+2026-12-09 16:56:58 [INFO] Listas de revision (1 archivo(s), 0 programas por revisar) en: <TEMP>/snies_clasificacion_d15bsqxx/Revision
+
+2026-12-09 16:56:58 [INFO] Archivos de salida en: <TEMP>/snies_clasificacion_d15bsqxx/Salidas
+2026-12-09 16:56:58 [INFO] Log de la ejecucion: <TEMP>/snies_clasificacion_d15bsqxx/Logs/pipeline_2026-12-09_16-56-41.log
+2026-12-09 16:56:58 [INFO] COMPLETADO en 16.6s: 1/1 archivos OK
+  └─ fin del log de CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES, copia temporal)
+2026-12-09 11:56:58 [INFO]   Salida de error de la herramienta:
+<TEMP>/snies_clasificacion_d15bsqxx/Scripts/pipeline_divisiones.py:150: Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+  df = pd.read_excel(path, dtype=object, keep_default_na=False)
+<TEMP>/snies_clasificacion_d15bsqxx/Scripts/pipeline_divisiones.py:150: Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+  df = pd.read_excel(path, dtype=object, keep_default_na=False)
+2026-12-09 11:56:58 [INFO]   CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES, copia temporal) completado en 17.4s.
+2026-12-09 11:56:58 [INFO]   Lista de revisión del catálogo sin cambios: Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision/Revision Catalogo Historico.xlsx
+2026-12-09 11:56:58 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:56:58 [INFO] 3. ACTUALIZACION
+2026-12-09 11:56:58 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:57:05 [INFO]   Historico/Historico Programas Activos 2026.parquet: 0 registro(s) cambian de división
+2026-12-09 11:57:05 [INFO]   Novedades/Nuevos.parquet: 0 registro(s) cambian de división
+2026-12-09 11:57:05 [INFO]   Archivos sin cambios (no se reescriben): 4 de 6
+2026-12-09 11:57:05 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:57:05 [INFO] 4. RESUMEN
+2026-12-09 11:57:05 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-09 11:57:05 [INFO]   | Archivo | Registros | Cambian de división | Programas afectados |
+2026-12-09 11:57:05 [INFO]   | Historico | 353,763 | 0 | 0 |
+2026-12-09 11:57:05 [INFO]   | Novedades/Nuevos.parquet | 957 | 0 | 0 |
+2026-12-09 11:57:05 [INFO]   | Novedades/Modificados.parquet | 10,492 | 0 | 0 |
+2026-12-09 11:57:05 [INFO]   | Novedades/Inactivos.parquet | 191 | 0 | 0 |
+2026-12-09 11:57:05 [INFO] RECLASIFICACION COMPLETADA
