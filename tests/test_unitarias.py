@@ -1064,6 +1064,13 @@ class TestReintentosSmtp(unittest.TestCase):
 
 class TestVigilanciaRetroalimentacion(unittest.TestCase):
     """Aviso previo al límite de tamaño de archivo de GitHub para la retroalimentación del clasificador."""
+    def setUp(self):
+        # En GitHub Actions las pruebas no deben publicar anotaciones en la ejecución real (el archivo de prueba es simulado)
+        entorno = mock.patch.dict(os.environ)
+        entorno.start()
+        os.environ.pop("GITHUB_ACTIONS", None)
+        self.addCleanup(entorno.stop)
+
     def _archivo(self, mb):
         carpeta = tempfile.TemporaryDirectory()
         self.addCleanup(carpeta.cleanup)
