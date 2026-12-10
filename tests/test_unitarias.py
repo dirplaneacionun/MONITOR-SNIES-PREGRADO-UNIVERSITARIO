@@ -1401,6 +1401,18 @@ class TestFlujosDeTrabajo(unittest.TestCase):
         for ruta in ("docs/assets/**", "Scripts/generar_dashboard.py", "tests/**"):
             self.assertEqual(texto.count(f'"{ruta}"'), 2, f"{ruta} debe disparar la prueba en pull_request y en push")
 
+    def test_editar_diccionarios_dispara_su_revision_de_solo_lectura(self):
+        texto = (self.RAIZ / "pruebas_diccionarios.yml").read_text(encoding="utf-8")
+        ruta = "Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Scripts/diccionarios.py"
+        self.assertTrue((self.RAIZ.parent.parent / ruta).is_file())
+        self.assertEqual(texto.count(f'"{ruta}"'), 2, "debe disparar la revisión en pull_request y en push")
+        self.assertRegex(texto, r"permissions:\s*\n\s+contents: read\b")
+        self.assertNotIn("contents: write", texto)
+        self.assertNotIn("secrets.", texto)
+        self.assertNotIn("pull_request_target", texto)
+        self.assertIn("validar_divisiones_diccionarios", texto)
+        self.assertIn("python -m unittest discover -s tests", texto)
+
     def test_el_flujo_semanal_no_depende_de_la_prueba_del_dashboard(self):
         semanal = (self.RAIZ / "snies_weekly.yml").read_text(encoding="utf-8")
         self.assertNotIn("e2e_dashboard", semanal)           # la actualización semanal solo ejecuta las pruebas unitarias
