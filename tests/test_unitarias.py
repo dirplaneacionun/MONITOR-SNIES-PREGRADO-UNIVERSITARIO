@@ -1705,6 +1705,15 @@ class TestReclasificacion(unittest.TestCase):
         parches[-1].start()
         return parches
 
+    def test_fechas_de_1900_del_catalogo_se_releen_igual_en_excel(self):
+        df = pd.DataFrame({"FECHA": pd.to_datetime(["1900-01-01", "2026-12-10"])})
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "Programas.xlsx"
+            reclasificar._fechas_antiguas_como_texto(df).to_excel(ruta, index=False)
+            leido = pd.read_excel(ruta, engine="openpyxl", dtype=object, keep_default_na=False)["FECHA"].tolist()
+        self.assertEqual(leido, ["1900-01-01", dt.datetime(2026, 12, 10)])
+        self.assertEqual(df["FECHA"].iloc[0], pd.Timestamp("1900-01-01"))   # el original no se modifica
+
     def test_lista_de_revision_del_catalogo_se_guarda_solo_si_cambia_y_no_en_simulacion(self):
         def lista(ruta, *snies):
             pd.DataFrame({"CODIGO_SNIES_DEL_PROGRAMA": list(snies), "CONFIANZA": ["BAJA"] * len(snies)}).to_excel(ruta, index=False)

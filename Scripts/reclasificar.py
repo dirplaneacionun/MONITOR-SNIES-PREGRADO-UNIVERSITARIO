@@ -90,6 +90,21 @@ def armar_catalogo(fuentes) -> tuple[pd.DataFrame, int]:
     return catalogo[list(columnas) + ["_K"]], total
 
 
+def _fechas_antiguas_como_texto(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Copia de `df` con las fechas anteriores a marzo de 1900 como texto AAAA-MM-DD. Excel no las representa bien: al
+    releerlas vuelven como hora y la verificación de integridad del clasificador falla. No intervienen en la clasificación.
+    """
+    df = df.copy()
+    for c in df.select_dtypes("datetime").columns:
+        antiguas = df[c] < pd.Timestamp("1900-03-01")
+        if antiguas.any():
+            texto = df.loc[antiguas, c].dt.strftime("%Y-%m-%d")
+            df[c] = df[c].astype(object)
+            df.loc[antiguas, c] = texto
+    return df
+
+
 def guardar_lista_revision(origen: Path, destino: Path, simular: bool = False) -> bool:
     """
     Guarda la lista de revisión del catálogo en `destino` solo si su contenido cambió (el Excel cambia de bytes en cada
@@ -128,7 +143,7 @@ def clasificar_catalogo(catalogo: pd.DataFrame, registros: int, simular: bool = 
             (sandbox / carpeta).mkdir()
         shutil.copy2(MAP_DIR / "Fuentes" / "ProgramasUN.xlsx", sandbox / "Fuentes")
         shutil.copy2(MAP_DIR / "Retroalimentacion" / "retroalimentacion.json", sandbox / "Retroalimentacion")
-        catalogo.drop(columns="_K").to_excel(sandbox / "Fuentes" / "Programas.xlsx", index=False)
+        _fechas_antiguas_como_texto(catalogo.drop(columns="_K")).to_excel(sandbox / "Fuentes" / "Programas.xlsx", index=False)
 
         _ejecutar_herramienta(
             "CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES, copia temporal)", sandbox,
