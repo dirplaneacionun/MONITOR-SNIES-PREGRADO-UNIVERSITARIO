@@ -8164,4 +8164,14 @@ NOMBRE_DIVISION_OVERRIDE = {
 
     "especializacion en compliance": "ESCUELA DE NEGOCIOS",
     "tecnico profesional en preparacion fisica deportiva": "CIENCIAS DE LA SALUD",
+    "especializacion en ciencias de los datos y analitica": "CIENCIAS BASICAS",
+    "especializacion en ciudades inteligentes": "INGENIERIAS",
+    "especializacion en food design": "OTRO",
+    "especializacion en produccion audiovisual asistida por inteligencia artificial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
+    "especializacion en experiencias digitales asistidas por inteligencia artificial": "INGENIERIAS",
+    "maestria en estudios sociales y educacion para la paz": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
+    "especializacion en diseno de procesos quimicos y biotecnologicos ": "CIENCIAS BASICAS",
+    "especializacion en diseno de sistemas de auditoria": "ESCUELA DE NEGOCIOS",
+    "maestria en toma de decisiones y neurociencias del consumidor": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
+    "maestria en tributacion internacional y gestion aduanera": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
 }
