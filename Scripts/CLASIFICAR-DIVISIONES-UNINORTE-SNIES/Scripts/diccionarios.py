@@ -6084,8 +6084,7 @@ NOMBRE_DIVISION_OVERRIDE = {
     "tecnologia en procesos biotecnologicos aplicados a la industria": "CIENCIAS BASICAS",
 
     # ══ Biotecnología ══
-    # --- Ingenierías y diseño de procesos químicos y biotecnológicos → INGENIERIAS ---
-    "especializacion en diseno de procesos quimicos y biotecnologicos": "INGENIERIAS",
+    # --- Ingenierías biotecnológicas → INGENIERIAS ---
     "ingenieria biotecnologica": "INGENIERIAS",
     "ingenieria de produccion biotecnologica": "INGENIERIAS",
     "ingenieria en biotecnologia": "INGENIERIAS",
@@ -6097,6 +6096,8 @@ NOMBRE_DIVISION_OVERRIDE = {
     "maestria en gerencia de la bioeconomia y gobernanza biotecnologica": "CIENCIAS BASICAS",
     "profesional en biotecnologia industrial": "CIENCIAS BASICAS",
     "tecnologia en biotecnologia acuatica": "CIENCIAS BASICAS",
+    # --- Diseño de procesos químicos y biotecnológicos → CIENCIAS BASICAS (antes INGENIERIAS) ---
+    "especializacion en diseno de procesos quimicos y biotecnologicos": "CIENCIAS BASICAS",
     # --- Biotecnología reproductiva → OTRO (como la biotecnología de la reproducción animal) ---
     "especializacion en biotecnologia reproductiva": "OTRO",
 
@@ -8170,7 +8171,6 @@ NOMBRE_DIVISION_OVERRIDE = {
     "especializacion en produccion audiovisual asistida por inteligencia artificial": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     "especializacion en experiencias digitales asistidas por inteligencia artificial": "INGENIERIAS",
     "maestria en estudios sociales y educacion para la paz": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
-    "especializacion en diseno de procesos quimicos y biotecnologicos ": "CIENCIAS BASICAS",
     "especializacion en diseno de sistemas de auditoria": "ESCUELA DE NEGOCIOS",
     "maestria en toma de decisiones y neurociencias del consumidor": "HUMANIDADES, ARTES Y CIENCIAS SOCIALES",
     "maestria en tributacion internacional y gestion aduanera": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
