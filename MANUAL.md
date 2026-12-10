@@ -813,7 +813,7 @@ Las generan [CLASIFICAR-DIVISIONES-UNINORTE-SNIES](https://github.com/dirplaneac
 ### 20.4 Ajustar las reglas y reclasificar
 
 1. Agregar o corregir la entrada correspondiente en `Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Scripts/diccionarios.py` (las claves de `NOMBRE_DIVISION_OVERRIDE` se escriben en minúsculas y sin tildes).
-2. Publicar el cambio. Las nuevas ejecuciones semanales usan las reglas vigentes.
+2. Publicar el cambio. Al guardarlo en `main` (o al abrir una solicitud de cambios) el flujo **Pruebas de diccionarios** revisa su coherencia y ejecuta las pruebas unitarias; si falla, su anotación indica la entrada y la línea, y hay que corregirla antes de la siguiente ejecución. Las nuevas ejecuciones semanales usan las reglas vigentes.
 3. Para aplicar las reglas al histórico y a las novedades existentes, ejecutar el flujo **Reclasificar divisiones** (`Actions → Reclasificar divisiones → Run workflow`):
    - Con la casilla *Publicar los cambios* desmarcada, solo simula y muestra en la página de la ejecución cuántos registros cambiarían de división y las transiciones principales.
    - Con la casilla marcada, reescribe únicamente los archivos con cambios, regenera los datos del Dashboard y publica. No envía correo.
@@ -860,7 +860,7 @@ El registro del orquestador incorpora el de cada herramienta ([ETL-PROGRAMAS-SNI
 | **ETL y clasificador** (`tests/test_etl_clasificador.py`) | Conversión de encabezados, códigos, números y fechas del ETL; exclusión de códigos SNIES inválidos o repetidos y archivo de revisión; conversión de tipos todo o nada y rangos plausibles; protección ante una fuente truncada; decisión y consenso de la votación del clasificador, normalización de texto, overrides por nombre, escritura atómica y verificación de integridad de las salidas. Usan archivos temporales y no modifican los datos del proyecto. | `python -m unittest discover -s tests` (segundos). |
 | **De punta a punta** (`tests/e2e_dashboard.py`) | Operan el Dashboard con Chrome: filtros, dependencias entre filtros, selector de fechas, buscador, tablas, paginación, selector CINE, descarga, navegación, enlaces guardados, vista móvil, consistencia visual, rendimiento y errores de consola. Cada valor mostrado se compara con un cálculo independiente sobre `Historico/` y `Novedades/`. | `python tests/e2e_dashboard.py` (10 a 20 minutos; `--rapida` prueba una muestra). |
 
-El flujo **Pruebas del Dashboard** ejecuta ambas en las solicitudes de cambios y al publicar en `main` cambios que afecten el Dashboard, sus generadores o las pruebas, y puede ejecutarse manualmente. No se ejecuta con las actualizaciones semanales de datos.
+El flujo **Pruebas del Dashboard** ejecuta ambas en las solicitudes de cambios y al publicar en `main` cambios que afecten el Dashboard, sus generadores o las pruebas, y puede ejecutarse manualmente. No se ejecuta con las actualizaciones semanales de datos. El flujo **Pruebas de diccionarios** revisa `diccionarios.py` y ejecuta las pruebas unitarias cada vez que ese archivo cambia (sección 20.4).
 
 Recomendación antes de fusionar cambios: abrir una solicitud de cambios, verificar que las pruebas del flujo pasen y revisar la vista del Dashboard.
 

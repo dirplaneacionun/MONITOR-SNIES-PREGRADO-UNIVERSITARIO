@@ -240,7 +240,8 @@ MONITOR-SNIES-PREGRADO-UNIVERSITARIO/
 │   └── workflows/
 │       ├── snies_weekly.yml            Flujo semanal: pruebas, ejecución, publicación
 │       ├── reclasificar.yml            Reclasificación de divisiones (manual)
-│       └── pruebas_dashboard.yml       Pruebas unitarias y de punta a punta del Dashboard
+│       ├── pruebas_dashboard.yml       Pruebas unitarias y de punta a punta del Dashboard
+│       └── pruebas_diccionarios.yml    Revisión de diccionarios.py al editarlo
 ├── Historico/                          Histórico de programas activos (un Parquet por año)
 ├── Novedades/                          Nuevos, Modificados e Inactivos acumulados (Parquet)
 ├── Logs/                               Registros de ejecución del orquestador y de la reclasificación

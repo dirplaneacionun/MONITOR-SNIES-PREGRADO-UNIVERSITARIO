@@ -1,0 +1,86 @@
+name: Pruebas de diccionarios
+
+# diccionarios.py suele editarse directamente en GitHub. Al guardarlo se revisa su coherencia y se ejecutan las pruebas
+# unitarias (las mismas que exigen el flujo semanal y la reclasificación), para que un error se avise de inmediato y no
+# en la siguiente ejecución. También se puede ejecutar a mano (Actions → "Pruebas de diccionarios" → Run workflow).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Scripts/diccionarios.py"
+      - ".github/workflows/pruebas_diccionarios.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Scripts/diccionarios.py"
+      - ".github/workflows/pruebas_diccionarios.yml"
+
+# Solo lectura: las pruebas no modifican el repositorio.
+permissions:
+  contents: read
+
+# Una ejecución por rama: una publicación nueva cancela la prueba que quedó atrás.
+concurrency:
+  group: pruebas-diccionarios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  diccionarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      # Acciones fijadas a un commit exacto (las mismas del workflow semanal).
+      - name: Checkout del repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # La prueba unitaria solo dice si los diccionarios son coherentes: este paso nombra la entrada y la línea del error,
+      # en el registro y como anotación de la ejecución.
+      - name: Revisar diccionarios
+        run: |
+          python - <<'PYTHON'
+          import logging, sys
+
+          sys.path.insert(0, "Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Scripts")
+          import validaciones
+
+          mensajes = []
+
+          class Recoger(logging.Handler):
+              def emit(self, registro):
+                  mensajes.append(registro.getMessage())
+
+          log = logging.getLogger("diccionarios")
+          log.addHandler(Recoger())
+          log.propagate = False
+          if not validaciones.validar_divisiones_diccionarios(log):
+              texto = "\n".join(mensajes)
+              print(texto)
+              print("::error title=Error en diccionarios.py::" + texto.replace("%", "%25").replace("\n", "%0A"))
+              sys.exit(1)
+          print("diccionarios.py es coherente.")
+          PYTHON
+
+      - name: Pruebas unitarias
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests
