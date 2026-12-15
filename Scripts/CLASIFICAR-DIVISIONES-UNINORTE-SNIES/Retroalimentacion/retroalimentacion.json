@@ -680448,15 +680448,43 @@
     "fecha": "2026-12-08",
     "nombre": "derecho"
   },
+  "120047": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-15",
+    "nombre": "derecho"
+  },
+  "120037": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria multimedia",
+    "fecha": "2026-12-15",
+    "nombre": "ingenieria multimedia"
+  },
+  "120046": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria industrial",
+    "fecha": "2026-12-15",
+    "nombre": "ingenieria industrial"
+  },
+  "120053": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-15",
+    "nombre": "derecho"
+  },
   "_meta": {
-    "count": 32212,
+    "count": 32216,
     "formato": 4,
     "registro_nombres": true,
     "origenes": {
       "PROGRAMAS_UN": 357,
-      "OVERRIDE": 12806,
+      "OVERRIDE": 12810,
       "HISTORICO": 19049
     },
-    "diccionario": "c5d2e25a197f"
+    "diccionario": "2bbf46617463"
   }
 }
