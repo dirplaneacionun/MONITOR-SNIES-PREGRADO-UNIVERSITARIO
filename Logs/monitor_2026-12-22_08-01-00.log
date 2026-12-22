@@ -1,0 +1,191 @@
+2026-12-22 08:01:00 [INFO]   Retención: eliminado log antiguo monitor_2026-11-17_13-56-50.log
+2026-12-22 08:01:00 [INFO] MONITOR SNIES PREGRADO · UNIVERSITARIO · Ejecución del 2026-12-22
+2026-12-22 08:01:00 [INFO] Log consolidado: Logs/monitor_2026-12-22_08-01-00.log
+2026-12-22 08:01:00 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:01:00 [INFO] 1. DESCARGA DEL REPORTE SNIES
+2026-12-22 08:01:00 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:01:07 [INFO]   Abriendo el portal SNIES...
+2026-12-22 08:01:18 [INFO]   Aplicando filtros...
+2026-12-22 08:01:18 [INFO]   Filtro 'Activo' → input#formFiltro:j_idt33:1
+2026-12-22 08:01:22 [INFO]   Filtro 'Activo (' → input#formFiltro:j_idt65:1
+2026-12-22 08:01:26 [INFO]   Filtro 'Pregrado (' → input#formFiltro:j_idt102:1
+2026-12-22 08:01:30 [INFO]   Filtro 'Universitario (' → input#formFiltro:j_idt108:3
+2026-12-22 08:01:36 [INFO]   Solicitando descarga...
+2026-12-22 08:01:45 [INFO]   Descarga completada en 5s.
+2026-12-22 08:01:45 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:01:45 [INFO] 2. NORMALIZACION (ETL-PROGRAMAS-SNIES)
+2026-12-22 08:01:45 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:01:49 [INFO]   Log de la herramienta: Scripts/ETL-PROGRAMAS-SNIES/Logs/etl_2026-12-22_13-01-46.log
+2026-12-22 08:01:49 [INFO]   ┌─ inicio del log de NORMALIZACION (ETL-PROGRAMAS-SNIES)
+2026-12-22 13:01:46  INFO     Inicio — modo: normal · --strict: no · --force: no · --file: todos · --verbose: no · Python 3.14.11 · pandas 3.1.1
+2026-12-22 13:01:46  INFO     Log de esta ejecución: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/ETL-PROGRAMAS-SNIES/Logs/etl_2026-12-22_13-01-46.log
+2026-12-22 13:01:46  INFO     Archivo(s) a procesar: ['Programas.xlsx']
+2026-12-22 13:01:46  INFO     ── Procesando 'Programas.xlsx' ──
+2026-12-22 13:01:46  INFO     Hoja seleccionada: 'Programas'. Hojas descartadas: ['Cobertura convenios', 'Cobertura'].
+2026-12-22 13:01:47  INFO     5,578 fila(s) × 39 columna(s) leídas de la hoja 'Programas'.
+2026-12-22 13:01:47  INFO     2 celda(s) con formato de fecha y serial menor que 1 releída(s) con openpyxl.
+2026-12-22 13:01:47  INFO     Filas no válidas eliminadas del final: 2.
+2026-12-22 13:01:47  INFO     Headers renombrados: 20.
+2026-12-22 13:01:47  WARNING  FECHA_EJECUTORIA: 1 valor(es) fuera del rango plausible (01/01/1950 a 22/12/2026), se conservan sin cambios: 27/06/2029 (fila 2,146, SNIES 1451).
+2026-12-22 13:01:47  WARNING  FECHA_DE_REGISTRO_EN_SNIES: 9 valor(es) fuera del rango plausible (01/01/1950 a 22/12/2026), se conservan sin cambios: 29/12/1899 (fila 11, SNIES 17), 29/12/1899 (fila 40, SNIES 9), 18/09/1927 (fila 19, SNIES 37), 15/10/1927 (fila 45, SNIES 11), 08/02/1939 (fila 37, SNIES 29) (+4 más).
+2026-12-22 13:01:47  INFO     Tipos validados: 13 de 13 columna(s). Convertidas desde texto: CODIGO_INSTITUCION_PADRE (entero), CODIGO_INSTITUCION (entero), REGISTRO_UNICO (entero), VIGENCIA_AÑOS (número), VIGENCIA_TRANSITORIA (fecha).
+2026-12-22 13:01:47  INFO     Columnas excluidas de normalización de valores: 14.
+2026-12-22 13:01:47  INFO     Valores normalizados: 105,108 celda(s) modificada(s) en 23 de 25 columna(s).
+2026-12-22 13:01:47  INFO     Creando 'Programas.xlsx'...
+2026-12-22 13:01:49  INFO     Verificación OK — 39 columna(s) y 5,576 fila(s) confirmadas en 'Programas.xlsx'.
+2026-12-22 13:01:49  INFO     Escrito: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/ETL-PROGRAMAS-SNIES/Salidas/Programas.xlsx
+2026-12-22 13:01:49  INFO     Reemplazando 'Revision Programas.xlsx'...
+2026-12-22 13:01:49  INFO     Verificación OK — 42 columna(s) y 0 fila(s) confirmadas en 'Revision Programas.xlsx'.
+2026-12-22 13:01:49  INFO     Escrito: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/ETL-PROGRAMAS-SNIES/Revision/Revision Programas.xlsx
+2026-12-22 13:01:49  INFO     Resumen de 'Programas.xlsx':
+    Filas exportadas       5,576
+    Columnas exportadas    39
+    Headers renombrados    20
+    Celdas normalizadas    105,108
+    Tipos validados        13 de 13
+    Tipos convertidos      CODIGO_INSTITUCION_PADRE (entero), CODIGO_INSTITUCION (entero), REGISTRO_UNICO (entero), VIGENCIA_AÑOS (número), VIGENCIA_TRANSITORIA (fecha)
+    Alertas de validación  2
+    Archivo de salida      ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/ETL-PROGRAMAS-SNIES/Salidas/Programas.xlsx
+    Tamaño                 827.9 KB
+    Archivo de revisión    ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/ETL-PROGRAMAS-SNIES/Revision/Revision Programas.xlsx (0 fila(s))
+    Tiempo transcurrido    3.41s
+2026-12-22 13:01:49  WARNING  Resultado: PROCESO COMPLETADO CON ALERTAS.
+2026-12-22 13:01:49  INFO     Fin de la ejecución — código de salida: 0.
+  └─ fin del log de NORMALIZACION (ETL-PROGRAMAS-SNIES)
+2026-12-22 08:01:49 [INFO]   NORMALIZACION (ETL-PROGRAMAS-SNIES) completado en 3.9s.
+2026-12-22 08:01:49 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:01:49 [INFO] 3. CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES)
+2026-12-22 08:01:49 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:00 [INFO]   Log de la herramienta: Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Logs/pipeline_2026-12-22_13-01-50.log
+2026-12-22 08:02:00 [INFO]   ┌─ inicio del log de CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES)
+2026-12-22 13:01:50 [INFO] Iniciando pipeline (1 archivo(s)): Programas.xlsx
+2026-12-22 13:01:50 [DEBUG] Pesos: Capa 1 0.50 | Capa 2 0.25 | Capa 3 0.25 | UMBRAL_MEDIA 0.35
+2026-12-22 13:01:50 [DEBUG] Catalogo de divisiones: 9 divisiones + OTRO
+2026-12-22 13:01:50 [INFO] Validacion de referencias: OK
+2026-12-22 13:01:50 [INFO] Validacion de diccionarios: OK
+2026-12-22 13:01:50 [INFO] Diccionario: huella 2bbf46617463 (4,978 overrides, 6,526 reglas NBC, 56 NBC, 105 CINE, 241 keywords)
+2026-12-22 13:01:51 [DEBUG] ProgramasUN.xlsx cargado: 357 programas
+2026-12-22 13:01:51 [DEBUG] Diccionario SNIES->Division: 357 entradas
+2026-12-22 13:01:51 [DEBUG] Nombre map inicial: 259 nombres desde ProgramasUN.xlsx + 4934 desde NOMBRE_DIVISION_OVERRIDE
+2026-12-22 13:01:51 [INFO] Retroalimentacion: 32,216 entradas previas
+2026-12-22 13:01:51 [DEBUG] SNIES map total tras retroalimentacion: 32,216 entradas
+
+────────────────────────────────────────────────────────────
+2026-12-22 13:01:51 [INFO] [1/1] Procesando: Programas.xlsx
+2026-12-22 13:01:51 [INFO]   Cargando Excel...
+2026-12-22 13:01:52 [INFO]   Cargado: 5,576 filas
+2026-12-22 13:01:52 [DEBUG]   Capa 2 para programas sin SNIES conocido: +524 nombres verificados
+2026-12-22 13:01:52 [DEBUG]   Pre-normalizando columnas...
+2026-12-22 13:01:52 [DEBUG]   Pre-normalizacion completada en 0.0s
+2026-12-22 13:01:52 [DEBUG]   5,576 registros -> 5,576 combinaciones unicas (100.0%). Clasificando...
+2026-12-22 13:01:52 [DEBUG]   Clasificacion completada: 5,576 registros en 0.6s
+2026-12-22 13:01:52 [DEBUG]   Refinamiento: 5 BAJA, 58 MEDIA
+2026-12-22 13:01:53 [DEBUG]     Consenso: 127 grupos con dominancia >= 90%
+2026-12-22 13:01:53 [DEBUG]     Keywords profundo: 2 registros a evaluar
+2026-12-22 13:01:53 [DEBUG]     Keywords: substring completado (241 keywords)
+2026-12-22 13:01:53 [DEBUG]     Capa 3 sin SNIES conocido: 5 registros BAJA (2 cambian de division)
+2026-12-22 13:01:53 [INFO]   Refinamiento completado: 4 mejorados (3 consenso, 1 keywords; BAJA: 5 -> 1, MEDIA: 58 -> 59)
+2026-12-22 13:01:53 [INFO]   Override por nombre: 2,769 registros coinciden (316 de 4,978 nombres; 36 por nombre con caracteres danados, truncado o con otro orden de palabras equivalente a un override); 1 cambian de division
+2026-12-22 13:01:53 [DEBUG]   Division fija por SNIES (ProgramasUN.xlsx): 29 registros (29 SNIES); 0 cambian de division
+2026-12-22 13:01:53 [INFO]   La clasificacion final cambia la division guardada de 9 SNIES: se reclasifica con ella para que el resultado quede definitivo
+2026-12-22 13:01:54 [INFO]   Reclasificacion completada en 1.7s
+2026-12-22 13:01:54 [INFO]   Resumen: 5,576 registros
+2026-12-22 13:01:54 [INFO]   Origen de la division:
+2026-12-22 13:01:54 [INFO]     Fija por ProgramasUN                                                29  (  0.5%)
+2026-12-22 13:01:54 [INFO]     Fija por Programas.xlsx (mismo SNIES)                                0  (  0.0%)
+2026-12-22 13:01:54 [INFO]     Override por nombre                                              2,761  ( 49.5%)
+2026-12-22 13:01:54 [INFO]     Votacion con SNIES conocido (retroalimentacion)                  2,733  ( 49.0%)  [ALTA 2,732, MEDIA 1, BAJA 0]
+2026-12-22 13:01:54 [INFO]     Votacion sin SNIES conocido (nombre + NBC/CINE)                     53  (  1.0%)  [ALTA 3, MEDIA 50, BAJA 0]
+2026-12-22 13:01:54 [INFO]     Nombre registrado en la retroalimentacion (division fija)            0  (  0.0%)
+2026-12-22 13:01:54 [INFO]     Nombre nuevo de un SNIES registrado (votacion sin Capa 1)            0  (  0.0%)
+2026-12-22 13:01:54 [INFO]   Requieren revision                                                     0  (  0.0%)
+2026-12-22 13:01:54 [DEBUG]   Alertas inconsistencia: 1
+2026-12-22 13:01:54 [INFO] Distribucion por division:
+2026-12-22 13:01:54 [INFO]   INGENIERIAS                                                1,434 ( 25.7%)
+2026-12-22 13:01:54 [INFO]   ESCUELA DE NEGOCIOS                                        1,328 ( 23.8%)
+2026-12-22 13:01:54 [INFO]   HUMANIDADES, ARTES Y CIENCIAS SOCIALES                       817 ( 14.7%)
+2026-12-22 13:01:54 [INFO]   CIENCIAS DE LA SALUD                                         495 (  8.9%)
+2026-12-22 13:01:54 [INFO]   DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES       365 (  6.5%)
+2026-12-22 13:01:54 [INFO]   CIENCIAS BASICAS                                             350 (  6.3%)
+2026-12-22 13:01:54 [INFO]   ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO                  271 (  4.9%)
+2026-12-22 13:01:54 [INFO]   INSTITUTO DE EDUCACION                                       271 (  4.9%)
+2026-12-22 13:01:54 [INFO]   INSTITUTO DE IDIOMAS                                         125 (  2.2%)
+2026-12-22 13:01:54 [INFO]   OTRO                                                         120 (  2.2%)
+2026-12-22 13:01:54 [INFO]   Sin salida anterior para comparar (primera ejecucion de este archivo)
+2026-12-22 13:01:54 [INFO]   Guardando Excel (5,576 filas, puede tardar)...
+2026-12-22 13:01:59 [INFO]   Integridad verificada: valores y tipos originales intactos (1.9s)
+2026-12-22 13:01:59 [INFO] Guardado con formato: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Salidas/Programas.xlsx
+2026-12-22 13:01:59 [INFO]   Revision: 0 programas (0 registros) -> ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision/Revision Programas.xlsx
+2026-12-22 13:01:59 [DEBUG] Procesado en 8.2s
+2026-12-22 13:01:59 [INFO] ✔ Programas.xlsx: 5,576 registros · 0 programas por revisar · sin salida anterior comparable · integridad verificada · 8.2s
+2026-12-22 13:01:59 [DEBUG]   SNIES map enriquecido con Programas.xlsx: +62 nuevos (53 solo por votacion), 0 actualizados por su clasificacion final (total: 32,278)
+2026-12-22 13:01:59 [DEBUG]   Nombre map enriquecido: +538 nombres (total: 5731 nombres)
+2026-12-22 13:01:59 [INFO] Division por SNIES verificada en 5,576 SNIES: un mismo nombre tiene una sola division en todos los archivos
+2026-12-22 13:01:59 [INFO] Nombres equivalentes por orden de palabras verificados: 40 grupos con una sola division
+2026-12-22 13:02:00 [DEBUG]   Copia de seguridad: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Retroalimentacion/retroalimentacion_20261222_130200.json.bak
+2026-12-22 13:02:00 [INFO] Retroalimentacion guardada: 32,225 entradas totales (+9 nuevas)
+2026-12-22 13:02:00 [INFO]   Procedencia: HISTORICO 19,049, OVERRIDE 12,819, PROGRAMAS_UN 357
+2026-12-22 13:02:00 [INFO]   53 programa(s) de Programas.xlsx clasificados solo por votacion (sin SNIES verificado) no se guardan: se reevaluan en cada ejecucion hasta que un override los fije
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Archivo                                           Registros      UN  PROGR.  OVERR.   SNIES   NUEVO  REGIS.  N.NOMB  REVISAR  Tiempo
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Programas.xlsx                                        5,576    0.5%    0.0%   49.5%   49.0%    1.0%    0.0%    0.0%        0    8.2s
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Origen de la division (% de registros; prioridad: UN > PROGR. > OVERR. > votacion, salvo en los parquets los nombres antiguos del programa (con override propio, REGIS. o N.NOMB), que conservan su division):
+    UN      fija por ProgramasUN
+    PROGR.  fija por la clasificacion final de Programas.xlsx para el mismo SNIES (solo parquets)
+    OVERR.  override por nombre (NOMBRE_DIVISION_OVERRIDE; exacto, con caracteres danados o truncado equivalente)
+    SNIES   votacion con SNIES conocido (retroalimentacion.json)
+    NUEVO   votacion sin SNIES conocido: nombre parecido + NBC/CINE (programas nuevos)
+    REGIS.  nombre ya registrado en la retroalimentacion: conserva su division (solo parquets)
+    N.NOMB  nombre nuevo de un SNIES registrado (programa renombrado): votacion sin la Capa 1
+  REVISAR = registros con REQUIERE_REVISION=VERDADERO
+2026-12-22 13:02:00 [INFO] Listas de revision (1 archivo(s), 0 programas por revisar) en: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision
+
+2026-12-22 13:02:00 [INFO] Archivos de salida en: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Salidas
+2026-12-22 13:02:00 [INFO] Log de la ejecucion: ~/work/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/MONITOR-SNIES-PREGRADO-UNIVERSITARIO/Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Logs/pipeline_2026-12-22_13-01-50.log
+2026-12-22 13:02:00 [INFO] COMPLETADO en 10.3s: 1/1 archivos OK
+  └─ fin del log de CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES)
+2026-12-22 08:02:00 [INFO]   CLASIFICACION (CLASIFICAR-DIVISIONES-UNINORTE-SNIES) completado en 11.0s.
+2026-12-22 08:02:00 [INFO]   Retroalimentación del clasificador: 18.9 MB (aviso desde 40 MB)
+2026-12-22 08:02:00 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:00 [INFO] 4. VALIDACION DEL ARCHIVO PROCESADO
+2026-12-22 08:02:00 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:02 [INFO]   Filtros del portal verificados: ESTADO_INSTITUCION=ACTIVA · ESTADO_PROGRAMA=ACTIVO · NIVEL_ACADEMICO=PREGRADO · NIVEL_DE_FORMACION=UNIVERSITARIO
+2026-12-22 08:02:02 [INFO]   Continuidad: 5,576 programas frente a 5,565 de la ejecución del 2026-12-15 (+0.2%)
+2026-12-22 08:02:02 [INFO]   Programas activos: 5,576 · columnas: 41 · requieren revisión: 0 (lista: Scripts/CLASIFICAR-DIVISIONES-UNINORTE-SNIES/Revision/Revision Programas.xlsx)
+2026-12-22 08:02:02 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:02 [INFO] 5. DETECCION DE NOVEDADES
+2026-12-22 08:02:02 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:02 [INFO]   Ejecución anterior: 2026-12-15 (5,565 programas, desde el histórico)
+2026-12-22 08:02:02 [INFO]   Nuevos: 19 (reactivados: 0) · Modificados: 25 programas con 40 cambios · Inactivos: 8
+2026-12-22 08:02:02 [INFO]     NUMERO DE CREDITOS: 24
+2026-12-22 08:02:02 [INFO]     NUMERO DE PERIODOS: 13
+2026-12-22 08:02:02 [INFO]     MODALIDAD: 3
+2026-12-22 08:02:02 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:02 [INFO] 6. GUARDADO
+2026-12-22 08:02:02 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:03 [INFO]   Historico/Historico Programas Activos 2026.parquet: +5,576 registros (histórico: 69 ejecuciones)
+2026-12-22 08:02:03 [INFO]   Novedades/Nuevos.parquet: +19 · 983 registros acumulados
+2026-12-22 08:02:03 [INFO]   Novedades/Modificados.parquet: +25 · 10,532 registros acumulados
+2026-12-22 08:02:03 [INFO]   Novedades/Inactivos.parquet: +8 · 199 registros acumulados
+2026-12-22 08:02:03 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:03 [INFO] 7. DASHBOARD
+2026-12-22 08:02:03 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:05 [INFO]   Generando datos del Dashboard...
+2026-12-22 08:02:05 [INFO]   DEPARTAMENTO_OFERTA_PROGRAMA: variantes unificadas {'BOGOTA D.C.': 'BOGOTA, D.C.'}
+2026-12-22 08:02:05 [INFO]   docs/data/comun.js: 0.02 MB
+2026-12-22 08:02:05 [INFO]   docs/data/activos.js: 0.38 MB
+2026-12-22 08:02:05 [INFO]   docs/data/nuevos.js: 0.20 MB
+2026-12-22 08:02:05 [INFO]   docs/data/modificados.js: 1.98 MB
+2026-12-22 08:02:05 [INFO]   docs/data/inactivos.js: 0.05 MB
+2026-12-22 08:02:05 [INFO]   Páginas del Dashboard: index, nuevos, modificados e inactivos
+2026-12-22 08:02:05 [INFO]   Última ejecución: 2026-12-22 · KPIs: {'activos': 5576, 'fecha_activos': '2026-12-22', 'nuevos': 19, 'modificados': 25, 'inactivos': 8}
+2026-12-22 08:02:05 [INFO]   Dashboard generado OK
+2026-12-22 08:02:05 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:05 [INFO] 8. CORREO
+2026-12-22 08:02:05 [INFO] ──────────────────────────────────────────────────────────────────────
+2026-12-22 08:02:05 [INFO] Conectando a smtp.gmail.com:587...
+2026-12-22 08:02:08 [INFO] Correo enviado a 9 de 9 destinatario(s).
+2026-12-22 08:02:08 [INFO] EJECUCION COMPLETADA

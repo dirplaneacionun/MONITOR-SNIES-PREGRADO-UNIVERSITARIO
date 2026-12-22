@@ -680476,13 +680476,76 @@
     "fecha": "2026-12-15",
     "nombre": "derecho"
   },
+  "120102": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-22",
+    "nombre": "derecho"
+  },
+  "120128": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria de alimentos",
+    "fecha": "2026-12-22",
+    "nombre": "ingenieria de alimentos"
+  },
+  "120106": {
+    "division": "ESCUELA DE NEGOCIOS",
+    "origen": "OVERRIDE",
+    "detalle": "contaduria publica",
+    "fecha": "2026-12-22",
+    "nombre": "contaduria publica"
+  },
+  "120107": {
+    "division": "ESCUELA DE NEGOCIOS",
+    "origen": "OVERRIDE",
+    "detalle": "contaduria publica",
+    "fecha": "2026-12-22",
+    "nombre": "contaduria publica"
+  },
+  "120072": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria de datos e inteligencia artificial",
+    "fecha": "2026-12-22",
+    "nombre": "ingenieria de datos e inteligencia artificial"
+  },
+  "120067": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria industrial",
+    "fecha": "2026-12-22",
+    "nombre": "ingenieria industrial"
+  },
+  "120066": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria industrial",
+    "fecha": "2026-12-22",
+    "nombre": "ingenieria industrial"
+  },
+  "120092": {
+    "division": "ESCUELA DE ARQUITECTURA, URBANISMO Y DISEÑO",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria en diseno de producto",
+    "fecha": "2026-12-22",
+    "nombre": "ingenieria en diseno de producto"
+  },
+  "120109": {
+    "division": "ESCUELA DE NEGOCIOS",
+    "origen": "OVERRIDE",
+    "detalle": "contaduria publica",
+    "fecha": "2026-12-22",
+    "nombre": "contaduria publica"
+  },
   "_meta": {
-    "count": 32216,
+    "count": 32225,
     "formato": 4,
     "registro_nombres": true,
     "origenes": {
       "PROGRAMAS_UN": 357,
-      "OVERRIDE": 12810,
+      "OVERRIDE": 12819,
       "HISTORICO": 19049
     },
     "diccionario": "2bbf46617463"
