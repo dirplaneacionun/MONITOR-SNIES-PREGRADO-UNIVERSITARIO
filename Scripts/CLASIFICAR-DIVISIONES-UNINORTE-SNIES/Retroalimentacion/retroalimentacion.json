@@ -680539,13 +680539,34 @@
     "fecha": "2026-12-22",
     "nombre": "contaduria publica"
   },
+  "120135": {
+    "division": "DERECHO, CIENCIA POLITICA Y RELACIONES INTERNACIONALES",
+    "origen": "OVERRIDE",
+    "detalle": "derecho",
+    "fecha": "2026-12-29",
+    "nombre": "derecho"
+  },
+  "120137": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria de datos e inteligencia artificial",
+    "fecha": "2026-12-29",
+    "nombre": "ingenieria de datos e inteligencia artificial"
+  },
+  "120138": {
+    "division": "INGENIERIAS",
+    "origen": "OVERRIDE",
+    "detalle": "ingenieria de datos e inteligencia artificial",
+    "fecha": "2026-12-29",
+    "nombre": "ingenieria de datos e inteligencia artificial"
+  },
   "_meta": {
-    "count": 32225,
+    "count": 32228,
     "formato": 4,
     "registro_nombres": true,
     "origenes": {
       "PROGRAMAS_UN": 357,
-      "OVERRIDE": 12819,
+      "OVERRIDE": 12822,
       "HISTORICO": 19049
     },
     "diccionario": "2bbf46617463"
