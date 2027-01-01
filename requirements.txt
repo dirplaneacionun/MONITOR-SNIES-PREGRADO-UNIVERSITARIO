@@ -56,6 +56,6 @@ requests==2.34.2              # webdriver-manager
 charset-normalizer==3.5.3     # requests
 python-dotenv==1.2.4          # webdriver-manager
 packaging==26.4               # webdriver-manager
-markdown-it-py==4.3.0         # rich
+markdown-it-py==4.4.0         # rich
 mdurl==0.1.2                  # markdown-it-py
 Pygments==2.21.0              # rich
